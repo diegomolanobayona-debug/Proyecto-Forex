@@ -1,0 +1,67 @@
+{
+ "descubrimiento 2006-2013 costos x1": {
+  "operaciones": 811,
+  "acierto": 0.38,
+  "r_media": 0.108,
+  "ic95": [
+   0.011,
+   0.205
+  ],
+  "factor_ganancia": 1.226,
+  "t": 2.15,
+  "riesgo_medio_usd": 3.53
+ },
+ "confirmacion 2014-2020 costos x1": {
+  "operaciones": 669,
+  "acierto": 0.327,
+  "r_media": -0.079,
+  "ic95": [
+   -0.178,
+   0.021
+  ],
+  "factor_ganancia": 0.9,
+  "t": -1.53,
+  "riesgo_medio_usd": 3.05
+ },
+ "por_ano_R": {
+  "2006": -7.6,
+  "2007": 5.9,
+  "2008": 49.2,
+  "2009": -5.6,
+  "2010": -4.1,
+  "2011": 22.9,
+  "2012": -5.4,
+  "2013": 32.4,
+  "2014": -5.9,
+  "2015": -7.1,
+  "2016": -11.5,
+  "2017": -7.1,
+  "2018": -9.2,
+  "2019": -9.1,
+  "2020": -3.1
+ },
+ "descubrimiento 2006-2013 costos x2": {
+  "operaciones": 811,
+  "acierto": 0.35,
+  "r_media": 0.024,
+  "ic95": [
+   -0.072,
+   0.118
+  ],
+  "factor_ganancia": 1.096,
+  "t": 0.48,
+  "riesgo_medio_usd": 3.68
+ },
+ "confirmacion 2014-2020 costos x2": {
+  "operaciones": 669,
+  "acierto": 0.3,
+  "r_media": -0.146,
+  "ic95": [
+   -0.245,
+   -0.046
+  ],
+  "factor_ganancia": 0.813,
+  "t": -2.87,
+  "riesgo_medio_usd": 3.2
+ }
+}

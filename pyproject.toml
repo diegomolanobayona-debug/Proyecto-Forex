@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fxbot"
+version = "0.4.1"
+description = "Laboratorio de estrategias de forex y bot de practica para cuenta demo (sin dinero real)"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "pyarrow>=14",
+  "pyyaml>=6",
+  "tzdata>=2024.1",
+  "tomli>=2; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+mt5 = ["MetaTrader5>=5.0.45; sys_platform == 'win32'"]
+
+[tool.setuptools.packages.find]
+include = ["fxbot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+fxbot = ["*.html"]

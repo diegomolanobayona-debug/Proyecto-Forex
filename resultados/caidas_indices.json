@@ -1,0 +1,85 @@
+{
+ "periodos": [
+  {
+   "periodo": "2005-2013",
+   "mercados": 3,
+   "sharpe": 0.6154580656176123,
+   "t": 1.8378062889197029,
+   "sharpe_costos_x2": 0.590796187018917,
+   "sharpe_comprar_y_mantener": 0.41476870727367154,
+   "en_mercado": 0.09731493843643375,
+   "operaciones": 187,
+   "acierto": 0.7433155080213903,
+   "media_pct": 0.41075102348286757,
+   "ganadora_media_pct": 1.3039317445378507,
+   "perdedora_media_pct": -2.1757514812388536,
+   "peor_pct": -15.35471879095991,
+   "dias_medios": 3.449197860962567,
+   "t_operaciones": 2.476659634374085
+  },
+  {
+   "periodo": "2014-2020",
+   "mercados": 3,
+   "sharpe": 0.24600663843109413,
+   "t": 0.6171605362057346,
+   "sharpe_costos_x2": 0.2189435598776671,
+   "sharpe_comprar_y_mantener": 0.399258560426536,
+   "en_mercado": 0.12147961328289197,
+   "operaciones": 154,
+   "acierto": 0.7012987012987013,
+   "media_pct": 0.1770810898348731,
+   "ganadora_media_pct": 0.9948290287638921,
+   "perdedora_media_pct": -1.7428488537376063,
+   "peor_pct": -6.413055033304355,
+   "dias_medios": 3.7532467532467533,
+   "t_operaciones": 1.3472691415684714
+  },
+  {
+   "periodo": "2020-2026",
+   "mercados": 2,
+   "sharpe": 1.114942143747201,
+   "t": 2.8390829880595674,
+   "sharpe_costos_x2": 1.0922742996248294,
+   "sharpe_comprar_y_mantener": 0.606538459492345,
+   "en_mercado": 0.12331701346389229,
+   "operaciones": 119,
+   "acierto": 0.7394957983193278,
+   "media_pct": 0.697791686766556,
+   "ganadora_media_pct": 1.3618624710470904,
+   "perdedora_media_pct": -1.1873124750620567,
+   "peor_pct": -4.785596996480851,
+   "dias_medios": 3.3865546218487395,
+   "t_operaciones": 5.361542297109205
+  }
+ ],
+ "todo_2005_2026": {
+  "sharpe": 0.6267893961315569,
+  "t": 2.9194154841500057,
+  "dias": 5467
+ },
+ "todas_las_operaciones": {
+  "n": 460,
+  "acierto": 0.7282608695652174,
+  "media_pct": 0.40677856511105837,
+  "peor_pct": -15.35471879095991,
+  "t": 4.6442002723467635,
+  "por_ano": 21.49532710280374
+ },
+ "anos_positivos": 0.6818181818181818,
+ "montecarlo_100_operaciones_exposicion_50pct": {
+  "operaciones_por_corrida": 100,
+  "corridas": 5000,
+  "riesgo_pct": 50.0,
+  "r_medio": 0.004067785651110585,
+  "retorno_p5": 0.03142100698488879,
+  "retorno_mediana": 0.22588605389523975,
+  "retorno_p95": 0.41152626242489593,
+  "prob_terminar_perdiendo": 0.0276,
+  "caida_mediana": 0.05932913697397013,
+  "caida_p95": 0.12643588742793394,
+  "prob_caida_20": 0.0032,
+  "prob_ruina": 0.0,
+  "racha_perdidas_mediana": 3,
+  "racha_perdidas_p95": 5
+ }
+}

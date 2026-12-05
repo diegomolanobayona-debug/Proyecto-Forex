@@ -1,0 +1,259 @@
+{
+ "S1": {
+  "descubrimiento 2005-2013": {
+   "sharpe": 0.43383138619270023,
+   "t": 1.317464009485565,
+   "sharpe_bruto": 0.5360526706456002,
+   "sharpe_costos_x2": 0.39428663702891403,
+   "mercados": 7,
+   "mercados_positivos": 1.0,
+   "en_mercado": 0.23420211458077209,
+   "caida_max_al_10pct_vol": 0.19564262792943604,
+   "por_mercado": {
+    "SPX500_USD": 0.32,
+    "NAS100_USD": 0.49,
+    "US2000_USD": 0.17,
+    "UK100_GBP": 0.65,
+    "FR40_EUR": 0.27,
+    "NL25_EUR": 0.26,
+    "JP225_USD": 0.16
+   }
+  },
+  "confirmacion 2014-2020": {
+   "sharpe": -0.2526578485459841,
+   "t": -0.6447432644475568,
+   "sharpe_bruto": -0.18566912775221892,
+   "sharpe_costos_x2": -0.29811673428105623,
+   "mercados": 7,
+   "mercados_positivos": 0.2857142857142857,
+   "en_mercado": 0.19700531035083138,
+   "caida_max_al_10pct_vol": 0.21023595523591795,
+   "por_mercado": {
+    "SPX500_USD": -0.08,
+    "NAS100_USD": 0.01,
+    "US2000_USD": -0.53,
+    "UK100_GBP": -0.3,
+    "FR40_EUR": -0.21,
+    "NL25_EUR": 0.0,
+    "JP225_USD": -0.21
+   }
+  },
+  "final 2020-2026 (fondos)": {
+   "sharpe": 0.3025215737235227,
+   "t": 0.7703393923139769,
+   "sharpe_bruto": 0.4323180680997544,
+   "sharpe_costos_x2": 0.2795660235477091,
+   "mercados": 2,
+   "mercados_positivos": 1.0,
+   "en_mercado": 0.19216646266829865,
+   "caida_max_al_10pct_vol": 0.1762464940389359,
+   "por_mercado": {
+    "SPX500_USD": 0.31,
+    "NAS100_USD": 0.28
+   }
+  },
+  "no_visto_combinado": {
+   "t": 0.08774044432112714,
+   "sharpe": 0.024338535797169245,
+   "dias": 3275
+  }
+ },
+ "M1": {
+  "descubrimiento 2005-2013": {
+   "sharpe": 0.23726922208239037,
+   "t": 0.7205418293856184,
+   "sharpe_bruto": 0.315957397114172,
+   "sharpe_costos_x2": 0.20497958606160596,
+   "mercados": 7,
+   "mercados_positivos": 0.8571428571428571,
+   "en_mercado": 0.14660683550528644,
+   "caida_max_al_10pct_vol": 0.28190989341613054,
+   "por_mercado": {
+    "SPX500_USD": 0.31,
+    "NAS100_USD": -0.17,
+    "US2000_USD": 0.23,
+    "UK100_GBP": 0.34,
+    "FR40_EUR": 0.35,
+    "NL25_EUR": 0.35,
+    "JP225_USD": 0.04
+   }
+  },
+  "confirmacion 2014-2020": {
+   "sharpe": -0.01720676124323544,
+   "t": -0.04390896019410299,
+   "sharpe_bruto": 0.03787113736060207,
+   "sharpe_costos_x2": -0.056346728235404486,
+   "mercados": 7,
+   "mercados_positivos": 0.42857142857142855,
+   "en_mercado": 0.12231217898493948,
+   "caida_max_al_10pct_vol": 0.3977591116450101,
+   "por_mercado": {
+    "SPX500_USD": 0.06,
+    "NAS100_USD": 0.33,
+    "US2000_USD": -0.25,
+    "UK100_GBP": 0.36,
+    "FR40_EUR": -0.05,
+    "NL25_EUR": -0.17,
+    "JP225_USD": -0.3
+   }
+  },
+  "final 2020-2026 (fondos)": {
+   "sharpe": 1.114942143747201,
+   "t": 2.8390829880595674,
+   "sharpe_bruto": 1.2302835917830912,
+   "sharpe_costos_x2": 1.0922742996248294,
+   "mercados": 2,
+   "mercados_positivos": 1.0,
+   "en_mercado": 0.12331701346389229,
+   "caida_max_al_10pct_vol": 0.0990599359250213,
+   "por_mercado": {
+    "SPX500_USD": 1.13,
+    "NAS100_USD": 0.86
+   }
+  },
+  "no_visto_combinado": {
+   "t": 1.9733533148205666,
+   "sharpe": 0.547393287837022,
+   "dias": 3275
+  }
+ },
+ "T3-oro": {
+  "descubrimiento 2005-2013": {
+   "sharpe": 0.7408382166997551,
+   "t": 2.0928068231390524,
+   "sharpe_bruto": 0.8505794498468789,
+   "sharpe_costos_x2": 0.7264784088866287,
+   "mercados": 1,
+   "mercados_positivos": 1.0,
+   "en_mercado": 0.7110890104425659,
+   "caida_max_al_10pct_vol": 0.16310317477979727,
+   "por_mercado": {
+    "XAU_USD": 0.74
+   }
+  },
+  "confirmacion 2014-2020": {
+   "sharpe": -0.0025769957811778055,
+   "t": -0.006576089688034228,
+   "sharpe_bruto": 0.14575561143053792,
+   "sharpe_costos_x2": -0.03152167780198608,
+   "mercados": 1,
+   "mercados_positivos": 0.0,
+   "en_mercado": 0.7842778793418648,
+   "caida_max_al_10pct_vol": 0.2866614048178109,
+   "por_mercado": {
+    "XAU_USD": -0.0
+   }
+  },
+  "no_visto_combinado": {
+   "t": -0.006576089688034115,
+   "sharpe": -0.0025769957811777613,
+   "dias": 1641
+  }
+ },
+ "B-idx": {
+  "descubrimiento 2005-2013": {
+   "sharpe": 0.32071483636742487,
+   "t": 0.9739504048571856,
+   "sharpe_bruto": 0.45936873680475593,
+   "sharpe_costos_x2": 0.3199119688880359,
+   "mercados": 7,
+   "mercados_positivos": 0.8571428571428571,
+   "en_mercado": 0.9827882960413081,
+   "caida_max_al_10pct_vol": 0.3423428394931466,
+   "por_mercado": {
+    "SPX500_USD": 0.31,
+    "NAS100_USD": 0.42,
+    "US2000_USD": 0.31,
+    "UK100_GBP": 0.23,
+    "FR40_EUR": 0.2,
+    "NL25_EUR": -0.01,
+    "JP225_USD": 0.31
+   }
+  },
+  "confirmacion 2014-2020": {
+   "sharpe": 0.22522002333169366,
+   "t": 0.5747262311362664,
+   "sharpe_bruto": 0.2763363445441685,
+   "sharpe_costos_x2": 0.22416630965118123,
+   "mercados": 7,
+   "mercados_positivos": 0.7142857142857143,
+   "en_mercado": 1.0,
+   "caida_max_al_10pct_vol": 0.2173605178705294,
+   "por_mercado": {
+    "SPX500_USD": 0.45,
+    "NAS100_USD": 0.78,
+    "US2000_USD": -0.11,
+    "UK100_GBP": -0.15,
+    "FR40_EUR": 0.06,
+    "NL25_EUR": 0.24,
+    "JP225_USD": 0.27
+   }
+  },
+  "final 2020-2026 (fondos)": {
+   "sharpe": 0.606538459492345,
+   "t": 1.5444864395932445,
+   "sharpe_bruto": 0.843637395496258,
+   "sharpe_costos_x2": 0.6061228343097949,
+   "mercados": 2,
+   "mercados_positivos": 1.0,
+   "en_mercado": 1.0,
+   "caida_max_al_10pct_vol": 0.15846855632845464,
+   "por_mercado": {
+    "SPX500_USD": 0.57,
+    "NAS100_USD": 0.61
+   }
+  },
+  "no_visto_combinado": {
+   "t": 1.497896652366245,
+   "sharpe": 0.4155052048818653,
+   "dias": 3275
+  }
+ },
+ "B-oro": {
+  "descubrimiento 2005-2013": {
+   "sharpe": 0.4538131570419703,
+   "t": 1.2819847168772869,
+   "sharpe_bruto": 0.6006161534871811,
+   "sharpe_costos_x2": 0.45325159414565075,
+   "mercados": 1,
+   "mercados_positivos": 1.0,
+   "en_mercado": 0.9801093983092989,
+   "caida_max_al_10pct_vol": 0.2744263153704459,
+   "por_mercado": {
+    "XAU_USD": 0.45
+   }
+  },
+  "confirmacion 2014-2020": {
+   "sharpe": 0.23519773578749367,
+   "t": 0.6001877908601897,
+   "sharpe_bruto": 0.43918407544321886,
+   "sharpe_costos_x2": 0.2345250411662226,
+   "mercados": 1,
+   "mercados_positivos": 1.0,
+   "en_mercado": 1.0,
+   "caida_max_al_10pct_vol": 0.21054379354132477,
+   "por_mercado": {
+    "XAU_USD": 0.24
+   }
+  },
+  "no_visto_combinado": {
+   "t": 0.6001877908601894,
+   "sharpe": 0.2351977357874935,
+   "dias": 1641
+  }
+ },
+ "ventana_vs_resto_pb": {
+  "descubrimiento": [
+   7.61,
+   1.27
+  ],
+  "confirmacion": [
+   -3.41,
+   3.56
+  ],
+  "final": [
+   10.39,
+   6.35
+  ]
+ }
+}

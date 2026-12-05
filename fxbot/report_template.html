@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruebas de estrategias fxbot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: cuaderno de laboratorio. Una columna ancha, tinta sobre papel frio, un solo acento azul;
+   azul = a favor, rojo = en contra en toda la pagina. Cifras en mono para que alineen. */
+:root {
+  color-scheme: light;
+  --page: #f6f7f9;
+  --surface: #fcfcfb;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #898781;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.10);
+  --pos: #2a78d6;
+  --neg: #e34948;
+  --deemph: #a9a8a2;
+  --band: rgba(137, 135, 129, 0.16);
+  --good: #0ca30c;
+  --good-ink: #006300;
+  --critical: #d03b3b;
+  --wash: rgba(42, 120, 214, 0.07);
+  --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, 0.10);
+    --pos: #3987e5; --neg: #e66767; --deemph: #6b6a65; --band: rgba(195, 194, 183, 0.13);
+    --good: #0ca30c; --good-ink: #0ca30c; --critical: #e66767; --wash: rgba(57, 135, 229, 0.10);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, 0.10);
+  --pos: #3987e5; --neg: #e66767; --deemph: #6b6a65; --band: rgba(195, 194, 183, 0.13);
+  --good: #0ca30c; --good-ink: #0ca30c; --critical: #e66767; --wash: rgba(57, 135, 229, 0.10);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--page); color: var(--ink); font: 400 15px/1.55 var(--font); }
+main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: 30px; line-height: 1.15; }
+h2 { font-size: 20px; }
+h3 { font-size: 15px; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 500 12px/1 var(--mono); color: var(--ink-2); letter-spacing: 0.04em; text-transform: uppercase; }
+.dek { color: var(--ink-2); font-size: 16px; }
+header { display: flex; flex-direction: column; gap: 12px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 20px; font: 400 12.5px/1.4 var(--mono); color: var(--ink-2); }
+section { display: flex; flex-direction: column; gap: 16px; }
+.sec-head { display: flex; flex-direction: column; gap: 4px; }
+.sec-head p { color: var(--ink-2); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+.verdicts { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 12px; }
+.verdict { display: flex; flex-direction: column; gap: 12px; }
+.verdict h3 { min-height: 2.6em; }
+.pill { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 3px 10px 3px 8px;
+  border-radius: 999px; font-weight: 500; font-size: 13px; border: 1px solid var(--border); }
+.pill svg { width: 14px; height: 14px; flex: none; }
+.pill.fail svg { color: var(--critical); }
+.pill.pass svg { color: var(--good); }
+.figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.fig { display: flex; flex-direction: column; gap: 2px; }
+.fig .v { font: 500 19px/1.2 var(--mono); }
+.fig .l { font-size: 12px; color: var(--ink-2); line-height: 1.3; }
+.reasons { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 13px; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.filters label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-2); }
+select { font: 500 14px/1.2 var(--font); color: var(--ink); background: var(--surface); border: 1px solid var(--axis);
+  border-radius: 8px; padding: 8px 30px 8px 10px; min-width: 190px; }
+select:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--pos); outline-offset: 2px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 25px; } }
+.rules { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px 10px; }
+.chart-card { display: flex; flex-direction: column; gap: 10px; }
+.chart-head { display: flex; flex-direction: column; gap: 2px; }
+.chart-head p { color: var(--ink-2); font-size: 13px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.key-line { width: 16px; height: 0; border-top: 2px solid var(--pos); }
+.key-box { width: 12px; height: 10px; border-radius: 2px; background: var(--band); }
+.plot { position: relative; width: 100%; }
+.plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.plot text { font: 400 11.5px var(--mono); fill: var(--muted); }
+.plot text.lbl { fill: var(--ink-2); font-family: var(--font); font-size: 12px; }
+.plot text.val { fill: var(--ink); font-weight: 500; }
+.tip { position: absolute; pointer-events: none; z-index: 5; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.45;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); min-width: 150px; max-width: 260px; display: none; }
+.tip .t { color: var(--ink-2); font-size: 12px; margin-bottom: 4px; }
+.tip .r { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.tip .r .k { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.tip .r .n { font: 500 12.5px var(--mono); color: var(--ink); }
+.tip i { display: inline-block; width: 12px; border-top: 2px solid var(--pos); }
+details { font-size: 13px; }
+summary { cursor: pointer; color: var(--ink-2); width: fit-content; border-radius: 4px; }
+.tbl-wrap { overflow-x: auto; max-width: 100%; }
+details .tbl-wrap { max-height: 260px; overflow-y: auto; margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { font-weight: 500; color: var(--ink-2); font-size: 12px; position: sticky; top: 0; background: var(--surface); }
+td { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child, table.t2 th:nth-child(2), table.t2 td:nth-child(2) { text-align: left; font-family: var(--font); }
+td:first-child, table.t2 td:nth-child(2) { white-space: normal; min-width: 150px; }
+tr.hl td { background: var(--wash); }
+.sign { display: inline-flex; align-items: center; gap: 5px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.notes { display: flex; flex-direction: column; gap: 10px; }
+.notes ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+.trade-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px 10px; }
+footer { color: var(--muted); font: 400 12px var(--mono); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">fxbot · laboratorio de estrategias</div>
+    <h1 id="headline"></h1>
+    <p class="dek" id="dek"></p>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <section aria-labelledby="h-ver">
+    <div class="sec-head">
+      <h2 id="h-ver">Ronda 1: veredicto por hipótesis</h2>
+      <p>Los cuatro pares juntos, con costos normales. Para pasar, una hipótesis necesita expectativa positiva con 95% de confianza, factor de beneficio de 1,3 o más, mínimo 300 operaciones y ganarle a las entradas al azar.</p>
+    </div>
+    <div class="verdicts" id="verdicts"></div>
+  </section>
+
+  <section aria-labelledby="h-r2" id="sec-r2" hidden>
+    <div class="sec-head">
+      <h2 id="h-r2">Ronda 2: operaciones de sesión y de días</h2>
+      <p id="r2-dek"></p>
+    </div>
+    <div class="card chart-card">
+      <div class="chart-head"><h3>La noche en índices, año por año</h3><p>Comprar al cierre y vender en la apertura siguiente, con costos de futuros. Resultado en % del valor de la posición, sin apalancamiento. Hasta mayo de 2020: S&amp;P 500 y Nasdaq 100. Después: fondos VTI y QQQ, datos que no se habían mirado.</p></div>
+      <div class="plot" id="c-night"></div>
+      <details><summary>Ver tabla</summary><div class="tbl-wrap" id="c-night-tbl"></div></details>
+    </div>
+    <div class="card chart-card">
+      <div class="chart-head"><h3>Efectos publicados en índices, con dos modelos de costo</h3><p>Ganancia neta media por operación en puntos básicos (1 pb = 0,01% del valor de la posición) y su estadístico t. Un t de 2 o más indica que es poco probable que sea suerte.</p></div>
+      <div class="tbl-wrap" id="t-rep"></div>
+    </div>
+    <div class="card chart-card">
+      <div class="chart-head"><h3 id="r2-h"></h3><p>Solo el periodo de descubrimiento (2005–2013). Para pasar se exigía un t neto de 3 o más y positivo en el 60% de los instrumentos. El periodo de confirmación no se abrió para ninguna.</p></div>
+      <div class="tbl-wrap" id="t-r2"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-det">
+    <div class="sec-head">
+      <h2 id="h-det">Detalle</h2>
+      <p>Los filtros aplican a todo lo que sigue hasta el explorador.</p>
+    </div>
+    <div class="filters">
+      <label for="f-strat">Hipótesis<select id="f-strat"></select></label>
+      <label for="f-pair">Par<select id="f-pair"></select></label>
+    </div>
+    <div class="two">
+      <div class="card" style="display:flex;flex-direction:column;gap:10px">
+        <h3 id="d-title"></h3>
+        <p id="d-hyp" style="color:var(--ink-2)"></p>
+        <ul class="rules" id="d-rules"></ul>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:14px">
+        <h3 id="d-tiles-h"></h3>
+        <div class="tiles" id="d-tiles"></div>
+      </div>
+    </div>
+    <div class="card chart-card">
+      <div class="chart-head">
+        <h3>Resultado acumulado, operación por operación</h3>
+        <p>En R: 1 R es lo que se arriesga en una operación. La franja gris es donde caen las entradas al azar con las mismas salidas.</p>
+      </div>
+      <div class="legend" id="c-eq-legend"></div>
+      <div class="plot" id="c-eq"></div>
+      <details><summary>Ver tabla</summary><div class="tbl-wrap" id="c-eq-tbl"></div></details>
+    </div>
+    <div class="two">
+      <div class="card chart-card">
+        <div class="chart-head"><h3>Resultado por año</h3><p>Suma de R de cada año, con costos normales.</p></div>
+        <div class="plot" id="c-yr"></div>
+        <details><summary>Ver tabla</summary><div class="tbl-wrap" id="c-yr-tbl"></div></details>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-head"><h3>Qué tanto pesan los costos</h3><p>La misma hipótesis sin costos, con la mitad, normales y 50% más altos.</p></div>
+        <div class="tbl-wrap" id="t-cost"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-gr">
+    <div class="sec-head">
+      <h2 id="h-gr">Granja de datos</h2>
+      <p>Lo que hizo el precio alrededor de cada evento, sin operar nada. Sigue el par elegido arriba.</p>
+    </div>
+    <div class="card chart-card">
+      <div class="chart-head"><h3>Después de tocar un nivel de liquidez</h3><p>Primer toque del día entre 02:00 y 11:00 NY. "Siguió" cuenta las veces que el precio continuó en el sentido de la ruptura una hora después; los movimientos van en pips, positivos a favor de la ruptura.</p></div>
+      <div class="tbl-wrap" id="t-touch"></div>
+    </div>
+    <div class="card chart-card">
+      <div class="chart-head"><h3>Deriva por hora del día</h3><p>Movimiento medio de cada hora (hora de Nueva York), en pips, sin costos. Un spread normal cuesta cerca de 1 pip.</p></div>
+      <div class="legend" id="c-hr-legend"></div>
+      <div class="plot" id="c-hr"></div>
+      <details><summary>Ver tabla</summary><div class="tbl-wrap" id="c-hr-tbl"></div></details>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-ex">
+    <div class="sec-head">
+      <h2 id="h-ex">Explorador de operaciones</h2>
+      <p>Días reales de EUR/USD en velas de 5 minutos, con las zonas que ve el bot y la operación que tomó.</p>
+    </div>
+    <div class="filters">
+      <label for="f-ex">Operación<select id="f-ex" style="min-width:320px"></select></label>
+    </div>
+    <div class="card chart-card">
+      <div class="legend" id="c-cd-legend"></div>
+      <div class="plot" id="c-cd"></div>
+      <div class="trade-sum" id="ex-sum"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-no" class="notes">
+    <h2 id="h-no">Cómo se hizo y qué límites tiene</h2>
+    <ul id="notes"></ul>
+  </section>
+  <footer id="foot"></footer>
+</main>
+
+<script id="fx-data" type="application/json">__FXBOT_DATA__</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("fx-data").textContent);
+  var NS = "http://www.w3.org/2000/svg";
+  var nf = function (d) { return new Intl.NumberFormat("es-CO", { minimumFractionDigits: d, maximumFractionDigits: d }); };
+  var f0 = nf(0), f1 = nf(1), f2 = nf(2), f3 = nf(3);
+  function sgn(x, f) { return (x > 0 ? "+" : x < 0 ? "−" : "") + f.format(Math.abs(x)); }
+  function pct(x) { return f0.format(x * 100) + "%"; }
+  function $(id) { return document.getElementById(id); }
+  function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function s(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function txt(parent, x, y, str, attrs) { var t = s("text", Object.assign({ x: x, y: y }, attrs || {}), parent); t.textContent = str; return t; }
+  function clear(e) { while (e.firstChild) e.removeChild(e.firstChild); }
+  function pairName(p) { return p.replace("_", "/"); }
+  var LEVEL = { asia_high: "Máximo de Asia", asia_low: "Mínimo de Asia", pdh: "Máximo del día anterior", pdl: "Mínimo del día anterior", banda: "Banda" };
+  var KIND = { sweep: "Barrida: cerró de vuelta adentro", breakout: "Ruptura: se quedó afuera" };
+  var REASON = { tp: "objetivo", sl: "stop", time: "hora límite" };
+
+  function niceTicks(lo, hi, n) {
+    if (lo === hi) { lo -= 1; hi += 1; }
+    var span = hi - lo, step = Math.pow(10, Math.floor(Math.log10(span / n)));
+    var err = span / n / step;
+    step *= err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1;
+    var t = [], v = Math.ceil(lo / step) * step;
+    for (; v <= hi + step * 1e-9; v += step) t.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+    return { ticks: t, step: step };
+  }
+  function tickFmt(step) { return step >= 1 ? f0 : step >= 0.1 ? f1 : step >= 0.01 ? f2 : f3; }
+
+  function table(el, head, rows, hlIndex, textCols) {
+    clear(el);
+    var t = h("table", textCols === 2 ? "t2" : null), thead = h("thead"), tr = h("tr");
+    head.forEach(function (c) { tr.appendChild(h("th", null, c)); });
+    thead.appendChild(tr); t.appendChild(thead);
+    var tb = h("tbody");
+    rows.forEach(function (r, i) {
+      var row = h("tr", i === hlIndex ? "hl" : null);
+      r.forEach(function (c) {
+        var td = h("td");
+        if (c && c.nodeType) td.appendChild(c); else td.textContent = c;
+        row.appendChild(td);
+      });
+      tb.appendChild(row);
+    });
+    t.appendChild(tb); el.appendChild(t);
+  }
+  function signCell(v, str) {
+    var w = h("span", "sign"), d = h("span", "dot");
+    d.style.background = v > 0 ? "var(--pos)" : v < 0 ? "var(--neg)" : "var(--deemph)";
+    w.appendChild(d); w.appendChild(document.createTextNode(str)); return w;
+  }
+
+  function tooltip(plot) {
+    var tip = h("div", "tip"); plot.appendChild(tip);
+    return {
+      show: function (title, rows, px, py) {
+        clear(tip);
+        tip.appendChild(h("div", "t", title));
+        rows.forEach(function (r) {
+          var row = h("div", "r"), k = h("span", "k");
+          if (r.color) { var i = h("i"); i.style.borderTopColor = r.color; k.appendChild(i); }
+          k.appendChild(document.createTextNode(r.k));
+          row.appendChild(k); row.appendChild(h("span", "n", r.v)); tip.appendChild(row);
+        });
+        tip.style.display = "block";
+        var w = plot.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+        var x = px + 14; if (x + tw > w) x = px - tw - 14; if (x < 0) x = 0;
+        var y = Math.max(0, py - th - 10);
+        tip.style.left = x + "px"; tip.style.top = y + "px";
+      },
+      hide: function () { tip.style.display = "none"; }
+    };
+  }
+  function frame(plot, H) {
+    clear(plot);
+    var W = Math.max(320, plot.clientWidth || 900);
+    var svg = s("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img" }, plot);
+    return { svg: svg, W: W, H: H };
+  }
+  function pointerX(svg, evt) { var r = svg.getBoundingClientRect(); return { x: evt.clientX - r.left, y: evt.clientY - r.top }; }
+
+  // ---------- linea: resultado acumulado contra el azar ----------
+  function equityChart(plot, c) {
+    var fr = frame(plot, 300), svg = fr.svg, W = fr.W, H = fr.H;
+    var m = { l: 50, r: 96, t: 12, b: 30 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+    var n = c.real.length, hasBand = !!c.p50;
+    var all = c.real.slice();
+    if (hasBand) all = all.concat(c.p05, c.p95);
+    var lo = Math.min(0, Math.min.apply(null, all)), hi = Math.max(0, Math.max.apply(null, all));
+    var tk = niceTicks(lo, hi, 5), tf = tickFmt(tk.step);
+    lo = Math.min(lo, tk.ticks[0]); hi = Math.max(hi, tk.ticks[tk.ticks.length - 1]);
+    var xmax = c.n[n - 1];
+    var X = function (i) { return m.l + (c.n[i] / xmax) * pw; };
+    var Y = function (v) { return m.t + (1 - (v - lo) / (hi - lo)) * ph; };
+    tk.ticks.forEach(function (v) {
+      s("line", { x1: m.l, x2: m.l + pw, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }, svg);
+      txt(svg, m.l - 8, Y(v) + 4, tf.format(v), { "text-anchor": "end" });
+    });
+    var xt = niceTicks(0, xmax, 5);
+    xt.ticks.forEach(function (v) { if (v > 0 && v <= xmax) txt(svg, m.l + (v / xmax) * pw, H - 10, f0.format(v), { "text-anchor": "middle" }); });
+    txt(svg, m.l, H - 10, "operación n.º", { "text-anchor": "start" });
+    var path = function (arr) { return arr.map(function (v, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); }).join(""); };
+    if (hasBand) {
+      var k = c.p50.length, up = "", dn = "";
+      for (var i = 0; i < k; i++) up += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(c.p95[i]).toFixed(1);
+      for (i = k - 1; i >= 0; i--) dn += "L" + X(i).toFixed(1) + " " + Y(c.p05[i]).toFixed(1);
+      s("path", { d: up + dn + "Z", fill: "var(--band)" }, svg);
+      s("path", { d: path(c.p50), fill: "none", stroke: "var(--deemph)", "stroke-width": 1.5, "stroke-linejoin": "round" }, svg);
+    }
+    s("path", { d: path(c.real), fill: "none", stroke: "var(--pos)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    var ye = Y(c.real[n - 1]);
+    s("circle", { cx: X(n - 1), cy: ye, r: 5, fill: "var(--pos)", stroke: "var(--surface)", "stroke-width": 2 }, svg);
+    txt(svg, X(n - 1) + 10, ye + 4, sgn(c.real[n - 1], f0) + " R", { class: "val" });
+    if (hasBand) {
+      var yz = Y(c.p50[c.p50.length - 1]);
+      if (Math.abs(yz - ye) > 16) txt(svg, X(c.p50.length - 1) + 10, yz + 4, "azar " + sgn(c.p50[c.p50.length - 1], f0) + " R", { class: "lbl" });
+    }
+    var cross = s("line", { y1: m.t, y2: m.t + ph, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" }, svg);
+    var dot = s("circle", { r: 4, fill: "var(--pos)", stroke: "var(--surface)", "stroke-width": 2, visibility: "hidden" }, svg);
+    var tip = tooltip(plot);
+    var hit = s("rect", { x: m.l, y: m.t, width: pw, height: ph, fill: "transparent", tabindex: 0, "aria-label": "Resultado acumulado; use las flechas para recorrer" }, svg);
+    var cur = n - 1;
+    function show(i) {
+      cur = i;
+      cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
+      dot.setAttribute("cx", X(i)); dot.setAttribute("cy", Y(c.real[i])); dot.setAttribute("visibility", "visible");
+      var rows = [{ k: "Estrategia", v: sgn(c.real[i], f1) + " R", color: "var(--pos)" }];
+      if (hasBand && i < c.p50.length) {
+        rows.push({ k: "Azar, mediana", v: sgn(c.p50[i], f1) + " R", color: "var(--deemph)" });
+        rows.push({ k: "Azar, 5% a 95%", v: sgn(c.p05[i], f0) + " a " + sgn(c.p95[i], f0) });
+      }
+      tip.show("Operación " + f0.format(c.n[i]) + " · " + c.t[i], rows, X(i), Y(c.real[i]));
+    }
+    function nearest(px) { var t = (px - m.l) / pw * xmax, b = 0, bd = Infinity; for (var i = 0; i < n; i++) { var d = Math.abs(c.n[i] - t); if (d < bd) { bd = d; b = i; } } return b; }
+    hit.addEventListener("pointermove", function (e) { show(nearest(pointerX(svg, e).x)); });
+    hit.addEventListener("pointerleave", function () { tip.hide(); cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
+    hit.addEventListener("focus", function () { show(cur); });
+    hit.addEventListener("blur", function () { tip.hide(); cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
+    hit.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") { show(Math.max(0, cur - 1)); e.preventDefault(); } if (e.key === "ArrowRight") { show(Math.min(n - 1, cur + 1)); e.preventDefault(); } });
+  }
+
+  // ---------- barras alrededor de cero ----------
+  function barChart(plot, items, opt) {
+    var fr = frame(plot, opt.height || 260), svg = fr.svg, W = fr.W, H = fr.H;
+    var m = { l: 50, r: 12, t: 12, b: 30 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+    var vals = items.map(function (d) { return d.v; });
+    var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(0, Math.max.apply(null, vals));
+    var tk = niceTicks(lo, hi, 4), tf = tickFmt(tk.step);
+    lo = Math.min(lo, tk.ticks[0]); hi = Math.max(hi, tk.ticks[tk.ticks.length - 1]);
+    var Y = function (v) { return m.t + (1 - (v - lo) / (hi - lo)) * ph; };
+    tk.ticks.forEach(function (v) {
+      s("line", { x1: m.l, x2: m.l + pw, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }, svg);
+      txt(svg, m.l - 8, Y(v) + 4, tf.format(v), { "text-anchor": "end" });
+    });
+    var band = pw / items.length, bw = Math.min(24, Math.max(3, band - 2));
+    var every = Math.ceil(items.length / Math.max(1, Math.floor(pw / (opt.labelW || 44))));
+    var tip = tooltip(plot);
+    items.forEach(function (d, i) {
+      var cx = m.l + band * (i + 0.5), y0 = Y(0), y1 = Y(d.v), top = Math.min(y0, y1), hh = Math.max(1, Math.abs(y1 - y0));
+      var r = Math.min(4, bw / 2, hh), x = cx - bw / 2, col = d.color || (d.v >= 0 ? "var(--pos)" : "var(--neg)");
+      var dpath = d.v >= 0
+        ? "M" + x + " " + y0 + "V" + (top + r) + "Q" + x + " " + top + " " + (x + r) + " " + top + "H" + (x + bw - r) + "Q" + (x + bw) + " " + top + " " + (x + bw) + " " + (top + r) + "V" + y0 + "Z"
+        : "M" + x + " " + y0 + "V" + (top + hh - r) + "Q" + x + " " + (top + hh) + " " + (x + r) + " " + (top + hh) + "H" + (x + bw - r) + "Q" + (x + bw) + " " + (top + hh) + " " + (x + bw) + " " + (top + hh - r) + "V" + y0 + "Z";
+      var bar = s("path", { d: dpath, fill: col }, svg);
+      if (i % every === 0) txt(svg, cx, H - 10, d.label, { "text-anchor": "middle" });
+      var hit = s("rect", { x: m.l + band * i, y: m.t, width: band, height: ph, fill: "transparent", tabindex: 0, "aria-label": d.label + ": " + d.tip.map(function (r) { return r.k + " " + r.v; }).join(", ") }, svg);
+      var on = function () { bar.setAttribute("opacity", 0.75); tip.show(d.title || d.label, d.tip, cx, top); };
+      var off = function () { bar.setAttribute("opacity", 1); tip.hide(); };
+      hit.addEventListener("pointermove", on); hit.addEventListener("pointerleave", off);
+      hit.addEventListener("focus", on); hit.addEventListener("blur", off);
+    });
+  }
+
+  // ---------- velas con zonas y operacion ----------
+  function candleChart(plot, ex) {
+    var fr = frame(plot, 380), svg = fr.svg, W = fr.W, H = fr.H;
+    var m = { l: 58, r: 92, t: 14, b: 30 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+    var cd = ex.candles, n = cd.length, tr = ex.trade, lv = ex.levels;
+    var lo = Infinity, hi = -Infinity;
+    cd.forEach(function (c) { if (c[3] < lo) lo = c[3]; if (c[2] > hi) hi = c[2]; });
+    [tr.sl, tr.tp, tr.entry].forEach(function (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); });
+    var pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+    var X = function (i) { return m.l + (i + 0.5) / n * pw; };
+    var Y = function (v) { return m.t + (1 - (v - lo) / (hi - lo)) * ph; };
+    var tk = niceTicks(lo, hi, 5);
+    tk.ticks.forEach(function (v) {
+      s("line", { x1: m.l, x2: m.l + pw, y1: Y(v), y2: Y(v), stroke: "var(--grid)", "stroke-width": 1 }, svg);
+      txt(svg, m.l - 8, Y(v) + 4, v.toFixed(4), { "text-anchor": "end" });
+    });
+    // rango de Asia: 19:00 a 02:00 NY
+    var a0 = -1, a1 = -1;
+    ex.s.forEach(function (v, i) { if (v >= 120 && v < 540) { if (a0 < 0) a0 = i; a1 = i; } });
+    if (a0 >= 0 && lv.asia_high != null) {
+      var bx = m.l + a0 / n * pw, bwid = (a1 + 1 - a0) / n * pw;
+      s("rect", { x: bx, y: Y(lv.asia_high), width: bwid, height: Math.max(1, Y(lv.asia_low) - Y(lv.asia_high)), fill: "var(--band)" }, svg);
+      [lv.asia_high, lv.asia_low].forEach(function (v) { s("line", { x1: bx, x2: m.l + pw, y1: Y(v), y2: Y(v), stroke: "var(--deemph)", "stroke-width": 1 }, svg); });
+      txt(svg, bx + 6, Y(lv.asia_high) - 6, "Rango de Asia", { class: "lbl" });
+    }
+    [["pdh", "Máx. día anterior"], ["pdl", "Mín. día anterior"]].forEach(function (p) {
+      var v = lv[p[0]];
+      if (v == null || v < lo || v > hi) return;
+      s("line", { x1: m.l, x2: m.l + pw, y1: Y(v), y2: Y(v), stroke: "var(--ink-2)", "stroke-width": 1 }, svg);
+      txt(svg, m.l + 6, Y(v) - 6, p[1], { class: "lbl" });
+    });
+    // horas (Nueva York)
+    ex.s.forEach(function (v, i) { if (v % 180 === 0) txt(svg, X(i), H - 10, ("0" + ((17 + v / 60) % 24)).slice(-2) + ":00", { "text-anchor": "middle" }); });
+    // velas
+    var cw = Math.max(1, Math.min(7, pw / n - 1.2));
+    cd.forEach(function (c, i) {
+      var up = c[4] >= c[1], col = up ? "var(--pos)" : "var(--neg)";
+      s("line", { x1: X(i), x2: X(i), y1: Y(c[2]), y2: Y(c[3]), stroke: col, "stroke-width": 1 }, svg);
+      var yt = Y(Math.max(c[1], c[4])), yb = Y(Math.min(c[1], c[4]));
+      s("rect", { x: X(i) - cw / 2, y: yt, width: cw, height: Math.max(1, yb - yt), fill: col }, svg);
+    });
+    // operacion
+    var ie = 0, ix = n - 1;
+    cd.forEach(function (c, i) { if (c[0] <= tr.t_entry) ie = i; if (c[0] <= tr.t_exit) ix = i; });
+    var xr = m.l + pw;
+    [[tr.tp, "var(--pos)", "Objetivo"], [tr.sl, "var(--neg)", "Stop"]].forEach(function (L) {
+      s("line", { x1: X(ie), x2: xr, y1: Y(L[0]), y2: Y(L[0]), stroke: L[1], "stroke-width": 2 }, svg);
+      txt(svg, xr + 8, Y(L[0]) + 4, L[2] + " " + L[0].toFixed(4), { class: "lbl" });
+    });
+    s("line", { x1: X(ie), x2: X(ix), y1: Y(tr.entry), y2: Y(tr.exit), stroke: "var(--ink)", "stroke-width": 1.5 }, svg);
+    var tri = ex.side > 0 ? "M0 -7L6 5H-6Z" : "M0 7L6 -5H-6Z";
+    s("path", { d: tri, transform: "translate(" + X(ie) + "," + Y(tr.entry) + ")", fill: "var(--ink)", stroke: "var(--surface)", "stroke-width": 2 }, svg);
+    s("circle", { cx: X(ix), cy: Y(tr.exit), r: 5, fill: ex.result_r > 0 ? "var(--pos)" : "var(--neg)", stroke: "var(--surface)", "stroke-width": 2 }, svg);
+    // cruz y lectura
+    var cross = s("line", { y1: m.t, y2: m.t + ph, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" }, svg);
+    var tip = tooltip(plot);
+    var hit = s("rect", { x: m.l, y: m.t, width: pw, height: ph, fill: "transparent", tabindex: 0, "aria-label": "Velas de 5 minutos; use las flechas para recorrer" }, svg);
+    var cur = ie;
+    function show(i) {
+      cur = i; var c = cd[i], v = ex.s[i];
+      cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
+      var hhmm = ("0" + Math.floor(((17 * 60 + v) % 1440) / 60)).slice(-2) + ":" + ("0" + (v % 60)).slice(-2);
+      tip.show(hhmm + " NY", [{ k: "Apertura", v: c[1].toFixed(5) }, { k: "Máximo", v: c[2].toFixed(5) }, { k: "Mínimo", v: c[3].toFixed(5) }, { k: "Cierre", v: c[4].toFixed(5) }], X(i), Y(c[2]));
+    }
+    function hide() { tip.hide(); cross.setAttribute("visibility", "hidden"); }
+    hit.addEventListener("pointermove", function (e) { var i = Math.floor((pointerX(svg, e).x - m.l) / pw * n); show(Math.max(0, Math.min(n - 1, i))); });
+    hit.addEventListener("pointerleave", hide); hit.addEventListener("focus", function () { show(cur); }); hit.addEventListener("blur", hide);
+    hit.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") { show(Math.max(0, cur - 1)); e.preventDefault(); } if (e.key === "ArrowRight") { show(Math.min(n - 1, cur + 1)); e.preventDefault(); } });
+  }
+
+  // ---------- contenido ----------
+  var S = D.strategies, M = D.meta, passed = S.filter(function (x) { return x.verdict.pass; }).length;
+  var totalOps = S.reduce(function (a, x) { return a + (x.pooled.n || 0); }, 0);
+  var R2 = D.screen || null, nAll = S.length + (R2 ? R2.hypotheses.length : 0);
+  $("headline").textContent = R2
+    ? nAll + " hipótesis probadas: en forex no pasa ninguna y en índices queda una pista"
+    : (passed === 0 ? "Ninguna de las " + S.length + " hipótesis le gana a los costos" : passed + " de " + S.length + " hipótesis pasan las pruebas");
+  var combos = 0, grossPos = 0, netPos = 0;
+  S.forEach(function (st) { M.pairs.forEach(function (p) {
+    var e = st.by_pair[p]; if (!e || !e.f0 || !e.f0.n) return;
+    combos++; if (e.f0.expectancy_r > 0) grossPos++; if (e.f1 && e.f1.n && e.f1.expectancy_r > 0) netPos++;
+  }); });
+  $("dek").textContent = "Se simularon " + f0.format(totalOps) + " operaciones sobre velas de 1 minuto de " + M.pairs.length +
+    " pares, de " + M.data_start.slice(0, 4) + " a " + M.data_end.slice(0, 4) + ". Sin costos, " + grossPos + " de las " + combos +
+    " combinaciones de hipótesis y par dan positivo, todas por muy poco. Con spread y deslizamiento normales quedan " + netPos + ".";
+  [["Datos", M.data_start + " a " + M.data_end], ["Pares", M.pairs.map(pairName).join(", ")],
+   ["Gemelas al azar", M.n_null + " corridas por prueba"], ["Variantes probadas", String(M.n_variants_tested)], ["Generado", M.generated]]
+    .forEach(function (kv) { var sp = h("span"); sp.textContent = kv[0] + ": " + kv[1]; $("meta").appendChild(sp); });
+
+  function pill(pass) {
+    var p = h("span", "pill " + (pass ? "pass" : "fail"));
+    var ic = s("svg", { viewBox: "0 0 16 16", "aria-hidden": "true" });
+    s("circle", { cx: 8, cy: 8, r: 7, fill: "currentColor" }, ic);
+    s("path", { d: pass ? "M4.5 8.3l2.3 2.3 4.7-5" : "M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6", stroke: "#fff", "stroke-width": 1.8, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, ic);
+    p.appendChild(ic); p.appendChild(document.createTextNode(pass ? "Pasa" : "No pasa")); return p;
+  }
+  function fig(v, l) { var d = h("div", "fig"); d.appendChild(h("span", "v", v)); d.appendChild(h("span", "l", l)); return d; }
+
+  S.forEach(function (st) {
+    var c = h("div", "card verdict"), p = st.pooled;
+    c.appendChild(h("h3", null, st.title)); c.appendChild(pill(st.verdict.pass));
+    var g = h("div", "figs");
+    g.appendChild(fig(sgn(p.expectancy_r, f2), "R por operación"));
+    g.appendChild(fig(pct(p.win_rate), "de acierto"));
+    g.appendChild(fig(f2.format(p.profit_factor), "factor de beneficio"));
+    c.appendChild(g);
+    var ul = h("ul", "reasons");
+    (st.verdict.reasons.length ? st.verdict.reasons : ["Cumple los cuatro criterios"]).forEach(function (r) { ul.appendChild(h("li", null, r.charAt(0).toUpperCase() + r.slice(1))); });
+    c.appendChild(ul);
+    c.appendChild(h("div", "eyebrow", f0.format(p.n) + " operaciones"));
+    $("verdicts").appendChild(c);
+  });
+
+  var fS = $("f-strat"), fP = $("f-pair"), fE = $("f-ex");
+  S.forEach(function (st, i) { var o = h("option", null, st.title); o.value = i; fS.appendChild(o); });
+  M.pairs.forEach(function (p) { var o = h("option", null, pairName(p)); o.value = p; fP.appendChild(o); });
+  D.examples.forEach(function (ex, i) {
+    var name = S.filter(function (x) { return x.id === ex.strategy; })[0].title;
+    var o = h("option", null, ex.date + " · " + name + " · " + sgn(ex.result_r, f1) + " R"); o.value = i; fE.appendChild(o);
+  });
+
+  function renderDetail() {
+    var st = S[+fS.value], pair = fP.value, e = st.by_pair[pair], m = e.f1;
+    $("d-title").textContent = st.title; $("d-hyp").textContent = st.hypothesis;
+    var ul = $("d-rules"); clear(ul); st.rules.forEach(function (r) { ul.appendChild(h("li", null, r)); });
+    $("d-tiles-h").textContent = pairName(pair) + " con costos normales";
+    var tl = $("d-tiles"); clear(tl);
+    if (!m.n) { tl.appendChild(h("p", null, "Sin operaciones en este par.")); }
+    else {
+      tl.appendChild(fig(f0.format(m.n), "operaciones"));
+      tl.appendChild(fig(pct(m.win_rate), "de acierto"));
+      tl.appendChild(fig(sgn(m.expectancy_r, f3) + " R", "por operación (95%: " + sgn(m.expectancy_ci95[0], f2) + " a " + sgn(m.expectancy_ci95[1], f2) + ")"));
+      tl.appendChild(fig(f2.format(m.profit_factor), "factor de beneficio"));
+      tl.appendChild(fig(f0.format(m.max_dd_r) + " R", "peor caída"));
+      tl.appendChild(fig(f0.format(m.longest_losing_streak), "pérdidas seguidas, la peor racha"));
+      if (e.null) tl.appendChild(fig("p = " + f2.format(e.null.p_value), "contra el azar (azar: " + sgn(e.null.null_mean_r, f3) + " R)"));
+    }
+    var lg = $("c-eq-legend"); clear(lg);
+    var a = h("span"); a.appendChild(h("i", "key-line")); a.appendChild(document.createTextNode("Estrategia")); lg.appendChild(a);
+    if (e.curve && e.curve.p50) {
+      var b = h("span"), kl = h("i", "key-line"); kl.style.borderTopColor = "var(--deemph)"; b.appendChild(kl); b.appendChild(document.createTextNode("Entradas al azar, mediana")); lg.appendChild(b);
+      var c2 = h("span"); c2.appendChild(h("i", "key-box")); c2.appendChild(document.createTextNode("Entradas al azar, del 5% al 95%")); lg.appendChild(c2);
+    }
+    if (e.curve) {
+      equityChart($("c-eq"), e.curve);
+      var hb = !!e.curve.p50;
+      table($("c-eq-tbl"), hb ? ["Operación", "Fecha", "Estrategia (R)", "Azar 5%", "Azar mediana", "Azar 95%"] : ["Operación", "Fecha", "Estrategia (R)"],
+        e.curve.n.map(function (nn, i) {
+          var r = [f0.format(nn), e.curve.t[i], sgn(e.curve.real[i], f1)];
+          if (hb) r.push(i < e.curve.p50.length ? sgn(e.curve.p05[i], f1) : "", i < e.curve.p50.length ? sgn(e.curve.p50[i], f1) : "", i < e.curve.p50.length ? sgn(e.curve.p95[i], f1) : "");
+          return r;
+        }));
+    } else { clear($("c-eq")); $("c-eq").appendChild(h("p", null, "Sin operaciones en este par.")); clear($("c-eq-tbl")); }
+    var by = e.by_year || [];
+    if (by.length) {
+      barChart($("c-yr"), by.map(function (y) {
+        return { label: String(y.year), v: y.total_r, tip: [{ k: "Resultado", v: sgn(y.total_r, f1) + " R" }, { k: "Operaciones", v: f0.format(y.n) }, { k: "Acierto", v: pct(y.win_rate) }] };
+      }), { labelW: 40 });
+      table($("c-yr-tbl"), ["Año", "Operaciones", "Acierto", "Resultado (R)", "Por operación (R)"], by.map(function (y) { return [String(y.year), f0.format(y.n), pct(y.win_rate), signCell(y.total_r, sgn(y.total_r, f1)), sgn(y.expectancy_r, f3)]; }));
+    } else { clear($("c-yr")); clear($("c-yr-tbl")); }
+    var rows = [], names = { f0: "Sin costos", "f0.5": "Mitad de costos", f1: "Costos normales", "f1.5": "Costos 50% más altos" };
+    ["f0", "f0.5", "f1", "f1.5"].forEach(function (k) {
+      var x = e[k]; if (!x || !x.n) { rows.push([names[k], "0", "", "", "", ""]); return; }
+      rows.push([names[k], f0.format(x.n), pct(x.win_rate), signCell(x.expectancy_r, sgn(x.expectancy_r, f3)), f2.format(x.profit_factor), sgn(x.total_r, f0)]);
+    });
+    rows.push(["Los " + M.pairs.length + " pares, costos normales", f0.format(st.pooled.n), pct(st.pooled.win_rate), signCell(st.pooled.expectancy_r, sgn(st.pooled.expectancy_r, f3)), f2.format(st.pooled.profit_factor), sgn(st.pooled.total_r, f0)]);
+    table($("t-cost"), ["Escenario", "Ops.", "Acierto", "R por op.", "F. benef.", "Total R"], rows, 2);
+  }
+
+  function renderFarm() {
+    var pair = fP.value;
+    var rows = D.farm.touches.filter(function (r) { return r.pair === pair; }).map(function (r) {
+      return [LEVEL[r.level], KIND[r.kind], f0.format(r.n), pct(r.share), pct(r.cont60), signCell(r.m60, sgn(r.m60, f1)), r.t60 == null ? "" : sgn(r.t60, f1), signCell(r.m240, sgn(r.m240, f1))];
+    });
+    table($("t-touch"), ["Nivel", "Qué pasó", "Veces", "% toques", "Siguió a 1 h", "Mov. medio 1 h", "t", "Mov. medio 4 h"], rows, -1, 2);
+    var hr = D.farm.hourly[pair], lg = $("c-hr-legend"); clear(lg);
+    [["var(--pos)", "Sube, deriva clara (|t| ≥ 2,5)"], ["var(--neg)", "Baja, deriva clara (|t| ≥ 2,5)"], ["var(--deemph)", "No se distingue del ruido"]].forEach(function (k) {
+      var sp = h("span"), b = h("i", "key-box"); b.style.background = k[0]; sp.appendChild(b); sp.appendChild(document.createTextNode(k[1])); lg.appendChild(sp);
+    });
+    barChart($("c-hr"), hr.map(function (x) {
+      var sig = Math.abs(x.t) >= 2.5, next = ("0" + ((+x.label.slice(0, 2) + 1) % 24)).slice(-2) + ":00";
+      return { label: x.label.slice(0, 2) + "h", title: x.label + " a " + next + " NY", v: x.mean, color: sig ? null : "var(--deemph)",
+        tip: [{ k: "Movimiento medio", v: sgn(x.mean, f2) + " pips" }, { k: "t", v: sgn(x.t, f1) }, { k: "Días", v: f0.format(x.n) }] };
+    }), { height: 240, labelW: 34 });
+    table($("c-hr-tbl"), ["Hora NY", "Movimiento medio (pips)", "t", "Días"], hr.map(function (x) { return [x.label, signCell(x.mean, sgn(x.mean, f2)), sgn(x.t, f1), f0.format(x.n)]; }));
+  }
+
+  function renderExample() {
+    if (!D.examples.length) return;
+    var ex = D.examples[+fE.value], lg = $("c-cd-legend"); clear(lg);
+    [["var(--pos)", "Vela que sube / objetivo"], ["var(--neg)", "Vela que baja / stop"], ["var(--band)", "Rango de Asia"]].forEach(function (k) {
+      var sp = h("span"), b = h("i", "key-box"); b.style.background = k[0]; sp.appendChild(b); sp.appendChild(document.createTextNode(k[1])); lg.appendChild(sp);
+    });
+    var t = h("span"); t.textContent = "▲▼ entrada (compra o venta) · ● salida"; lg.appendChild(t);
+    candleChart($("c-cd"), ex);
+    var sm = $("ex-sum"); clear(sm);
+    sm.appendChild(fig(ex.side > 0 ? "Compra" : "Venta", LEVEL[ex.trade.level] || ex.trade.level));
+    sm.appendChild(fig(ex.trade.entry.toFixed(5), "entrada"));
+    sm.appendChild(fig(ex.trade.sl.toFixed(5), "stop"));
+    sm.appendChild(fig(ex.trade.tp.toFixed(5), "objetivo"));
+    sm.appendChild(fig(ex.trade.exit.toFixed(5), "salida por " + REASON[ex.reason]));
+    sm.appendChild(fig(sgn(ex.result_r, f2) + " R", "resultado"));
+  }
+
+  [
+    "Datos: velas de 1 minuto de OANDA (precio medio), " + M.data_start + " a " + M.data_end + ". Falta todo lo que va de mediados de 2020 a hoy: al bajar esos años en tu computador quedan como prueba final, porque nadie los ha mirado.",
+    "Costos: spread medio por par (" + M.pairs.map(function (p) { return pairName(p) + " " + f1.format(M.base_spread_pips[p]) + " pips"; }).join(", ") + "), más ancho en Asia y en el cambio de día, y deslizamiento en entradas, stops y salidas por tiempo.",
+    "Ejecución conservadora: si una vela toca stop y objetivo, cuenta el stop; los huecos se llenan al peor precio; una sola posición a la vez.",
+    "Reglas fijadas antes de ver resultados y sin ajustar después. En total se probaron " + M.n_variants_tested + " variantes; mientras más se prueban, más fácil es que alguna se vea bien por suerte.",
+    "Prueba contra el azar: por cada operación real, una gemela el mismo día con el mismo stop y objetivo, pero con la hora de entrada y el sentido sorteados.",
+    "Ronda 2: el sentido de cada hipótesis se aprende con datos hasta 2013 y el periodo 2014–2020 solo se abre para las que pasan. Los tres efectos de índices se revisaron aparte porque vienen de artículos académicos, no de buscar en estos datos.",
+    "Costos de la ronda 2: financiación nocturna con tasas de política aproximadas (promedios anuales escritos de memoria) y dividendos de 2% (S&P 500) y 1% (Nasdaq 100). Futuros: 1 pb ida y vuelta y sin recargo. CFD: 1,5 a 1,8 pb y recargo de 2,5% anual.",
+    "Prueba final 2020–2026: precios diarios de los fondos VTI y QQQ tomados de un repositorio público, sin verificar contra otra fuente. VTI representa el mercado total de EE. UU., no exactamente el S&P 500.",
+    "Esto es investigación con datos históricos. No es una recomendación de inversión y ningún resultado pasado garantiza uno futuro."
+  ].forEach(function (n) { $("notes").appendChild(h("li", null, n)); });
+  $("foot").textContent = "fxbot · reporte generado el " + M.generated;
+
+  function dirText(hh) {
+    var up = hh.direction > 0, id = hh.id;
+    if (id === "I3" || id === "I4") return up ? "comprar" : "vender";
+    if (id.charAt(0) === "A" || id.indexOf("IA") === 0) return up ? "seguir la tendencia" : "ir contra la tendencia";
+    if (id.charAt(0) === "E" || id.indexOf("IE") === 0) return up ? "regresa a la media" : "se aleja más";
+    return up ? "continúa" : "se devuelve";
+  }
+  function bt(b, t) { return b == null ? "" : sgn(b, f2) + " pb (t " + sgn(t, f1) + ")"; }
+  function renderRound2() {
+    if (!R2) return;
+    $("sec-r2").hidden = false;
+    var H = R2.hypotheses, nfx = H.filter(function (x) { return x.universe === "fx"; }).length;
+    var nPass = H.filter(function (x) { return x.passed_discovery; }).length;
+    $("r2-h").textContent = H.length + " hipótesis nuevas: " + (nPass === 0 ? "ninguna pasa el filtro" : nPass + " pasan el filtro");
+    var HO = D.holdout || {}, port = HO["CARTERA prueba final"];
+    $("r2-dek").textContent = "Cada operación dura una sesión completa o varios días, para que el spread pese menos: " + nfx +
+      " hipótesis en forex, oro y cruces y " + (H.length - nfx) + " en índices de EE. UU. " +
+      (port ? "Tener los índices solo de noche dio positivo en los tres periodos con costos de futuros; en la prueba final rindió " +
+        sgn(port.net_fut.mean_bps, f1) + " pb por noche (t " + f1.format(port.net_fut.t) + "), menos que mantener el fondo todo el tiempo (" +
+        sgn(port.hold.mean_bps, f1) + " pb por día). Es el riesgo normal de la bolsa, no una ventaja de trading." : "");
+    table($("t-r2"), ["Familia", "Hipótesis", "Sentido aprendido", "Antes de costos (t)", "Con costos (t)", "Instrumentos en positivo", "Estado"],
+      H.map(function (x) {
+        var d = x.discovery;
+        return [x.family, x.title, dirText(x), d.gross_t == null ? "" : f1.format(d.gross_t), d.t == null ? "" : signCell(d.t, sgn(d.t, f1)),
+          pct(d.share_positive), x.status.charAt(0).toUpperCase() + x.status.slice(1)];
+      }), -1, 2);
+    var rows = [];
+    (R2.replication || []).forEach(function (e) {
+      ["cfd", "futures"].forEach(function (vk) {
+        var v = e.venues[vk], a = v.periods.descubrimiento, b = v.periods.confirmacion, c = "";
+        if (e.id === "I3" && port) c = vk === "cfd" ? bt(port.net_cfd.mean_bps, port.net_cfd.t) : bt(port.net_fut.mean_bps, port.net_fut.t);
+        rows.push([e.title, v.name, bt(a.net_bps, a.net_t), bt(b.net_bps, b.net_t), c || "sin datos"]);
+      });
+    });
+    if (port) rows.push(["Referencia: mantener el fondo todo el tiempo", "Sin costos de operación", "", "", bt(port.hold.mean_bps, port.hold.t)]);
+    table($("t-rep"), ["Efecto", "Costos", "2005–2013", "2014–2020", "2020–2026 (prueba final)"], rows, -1, 2);
+    var NY = D.night_years || [];
+    if (NY.length) {
+      barChart($("c-night"), NY.map(function (y) {
+        return { label: String(y.year), v: y.pct, tip: [{ k: "Resultado", v: sgn(y.pct, f1) + "%" }, { k: "Datos", v: y.final ? (y.year === 2020 ? "CFD y fondos" : "fondos (prueba final)") : "CFD" }] };
+      }), { labelW: 40, height: 260 });
+      table($("c-night-tbl"), ["Año", "Resultado (%)", "Datos"], NY.map(function (y) { return [String(y.year), signCell(y.pct, sgn(y.pct, f1)), y.final ? (y.year === 2020 ? "CFD y fondos" : "Fondos (prueba final)") : "CFD"]; }));
+    }
+  }
+  function all() { renderDetail(); renderFarm(); renderExample(); renderRound2(); }
+  fS.addEventListener("change", renderDetail);
+  fP.addEventListener("change", function () { renderDetail(); renderFarm(); });
+  fE.addEventListener("change", renderExample);
+  var to; window.addEventListener("resize", function () { clearTimeout(to); to = setTimeout(all, 150); });
+  all();
+})();
+</script>
+</body>
+</html>

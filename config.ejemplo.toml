@@ -1,0 +1,50 @@
+# Configuracion del bot de practica. Copia este archivo como config.toml y ajustalo.
+# El bot solo opera cuentas demo: si MetaTrader 5 tiene abierta una cuenta real, no arranca.
+
+pares = ["EUR_USD", "GBP_USD", "AUD_USD", "USD_CAD"]
+estrategias = ["barrida_reversion", "reversion_asia"]
+
+# Carpeta donde quedan la bitacora y los resumenes diarios.
+carpeta = "practica"
+# Zona horaria con la que se escriben las horas en los resumenes.
+zona_horaria = "America/Bogota"
+
+# Capital de mentira para practicar sobre historia (--replay). En demo manda el saldo de MetaTrader.
+capital_practica = 1000
+
+# ---- Tamano de cada operacion
+riesgo_por_operacion_pct = 0.5      # % del capital que se pierde si salta el stop
+permitir_lote_minimo = true         # si el calculo da menos de 0.01 lotes, usar 0.01 (arriesga mas de lo indicado)
+
+# ---- Filtros antes de entrar
+spread_maximo_veces = 2.5           # no entrar si el spread esta a mas de N veces lo normal para esa hora
+noticias_minutos_antes = 30         # no abrir desde N minutos antes de una noticia de alto impacto...
+noticias_minutos_despues = 30       # ...hasta N minutos despues
+
+# ---- Compra de caidas en indices de EE. UU. (candidata de la ronda 3, docs/RONDA3.md)
+# Revisa una vez al dia a las 15:55 de Nueva York. Borra la linea `indices` para no usarla.
+indices = ["SPX500_USD", "NAS100_USD"]     # en MetaQuotes-Demo: US500 y USTEC
+indices_exposicion_pct = 50                # valor de cada posicion como % del capital
+indices_stop_pct = 10                      # stop de emergencia bajo la entrada
+
+# ---- Frenos. En demo solo se anotan ("registrar"): el bot sigue operando para juntar datos.
+# Con "frenar" deja de abrir operaciones cuando se cumple alguno.
+frenos = "registrar"
+freno_perdida_diaria_r = 3.0        # perdida del dia, en R (1 R = lo que se arriesga en una operacion)
+freno_perdidas_seguidas = 6
+freno_caida_r = 15.0                # caida desde el punto mas alto, en R
+
+# ---- Correccion de rumbo: pausar solo los contextos (par, nivel, hora) que pierden de forma repetida
+pausa_automatica = true
+pausa_minimo_senales = 30           # con menos casos que estos, un mal resultado es ruido
+pausa_umbral_t = -2.0               # que tan clara debe ser la perdida (mas negativo = mas exigente)
+
+# ---- Que el computador no se suspenda mientras el bot corre (solo Windows)
+# true: tambien deja la pantalla encendida, que es lo que evita la suspension en muchos portatiles.
+mantener_pantalla_encendida = true
+
+# ---- MetaTrader 5 (normalmente no hay que tocar nada)
+# desfase_servidor_horas = "auto"   # o un numero fijo, por ejemplo 2
+# ruta_terminal = "C:\\Program Files\\MetaTrader 5\\terminal64.exe"
+# [simbolos]                        # solo si tu broker usa otros nombres
+# EUR_USD = "EURUSD.m"
