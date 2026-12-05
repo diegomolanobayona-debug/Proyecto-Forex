@@ -77,9 +77,36 @@ class MT5Broker:
     def shutdown(self) -> None:
         self.mt5.shutdown()
 
+    def alive(self) -> bool:
+        """True si el terminal responde, tiene la cuenta abierta y esta conectado al servidor."""
+        try:
+            acc, term = self.mt5.account_info(), self.mt5.terminal_info()
+        except Exception:
+            return False
+        return acc is not None and term is not None and bool(getattr(term, "connected", True))
+
+    def reconnect(self, path: str | None = None) -> bool:
+        """Cierra y vuelve a abrir la conexion con el terminal. False si todavia no se puede.
+        Si la cuenta que aparece no es demo, sigue dando NotDemoError (el bot se detiene)."""
+        try:
+            self.mt5.shutdown()
+        except Exception:
+            pass
+        try:
+            self.connect(path)
+        except NotDemoError:
+            raise
+        except Exception:
+            return False
+        return self.alive()
+
     def is_demo(self) -> bool:
+        """True si es demo. Sin conexion no se sabe: da ConnectionError (antes decia "no es demo")."""
         acc = self.mt5.account_info()
-        return acc is not None and acc.trade_mode == self.mt5.ACCOUNT_TRADE_MODE_DEMO
+        if acc is None:
+            raise ConnectionError("MetaTrader 5 no responde: no se puede confirmar que la cuenta sea demo "
+                                  f"({self.mt5.last_error()})")
+        return acc.trade_mode == self.mt5.ACCOUNT_TRADE_MODE_DEMO
 
     def algo_trading_allowed(self) -> bool:
         info = self.mt5.terminal_info()

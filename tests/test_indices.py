@@ -44,6 +44,14 @@ def hourly_index(days=420, seed=8):
 
 def make_broker(m, now):
     fake = FakeMT5(m, now, symbol="US500", server_hours=2.0, spread_points=50)
+    base = fake.symbol_info
+
+    def realista(name):                       # US500: 1 USD por punto y por lote (el lote minimo cabe en 500 USD)
+        info = base(name)
+        if info is not None:
+            info.trade_tick_value, info.trade_tick_size = 0.01, 0.01
+        return info
+    fake.symbol_info = realista
     b = MT5Broker(mt5=fake, clock=fake.clock)
     b.connect()
     b.detect_offset("SPX500_USD")

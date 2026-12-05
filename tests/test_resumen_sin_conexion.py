@@ -44,6 +44,24 @@ def test_equity_sin_cuenta_da_un_error_claro(broker_y_fake):
         broker.equity()
 
 
+def test_sin_conexion_no_se_confunde_con_cuenta_real(broker_y_fake):
+    """P3: antes is_demo() daba False sin conexion y la orden fallaba con "la cuenta dejo de ser demo",
+    que es el error que tumba el bot. Sin conexion debe ser un error de conexion (el bot sigue y reintenta)."""
+    from fxbot.live.mt5 import NotDemoError
+    broker, fake = broker_y_fake
+    assert broker.is_demo() is True
+    fake.conectado = False
+    with pytest.raises(ConnectionError):
+        broker.is_demo()
+    with pytest.raises(ConnectionError) as exc:
+        broker.market_order("EUR_USD", 1, 0.01, 1.0, 2.0, "prueba")
+    assert not isinstance(exc.value, NotDemoError)
+    fake.trade_mode = fake.trade_mode + 1                     # cuenta real de verdad: sigue siendo NotDemoError
+    fake.conectado = True
+    with pytest.raises(NotDemoError):
+        broker.market_order("EUR_USD", 1, 0.01, 1.0, 2.0, "prueba")
+
+
 def test_el_resumen_sale_aunque_metatrader_no_responda(broker_y_fake, tmp_path):
     broker, fake = broker_y_fake
     j = Journal(tmp_path / "b.sqlite")

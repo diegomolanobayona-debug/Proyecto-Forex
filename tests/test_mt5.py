@@ -144,6 +144,8 @@ def test_live_loop_runs_against_the_fake_terminal(m1, tmp_path, monkeypatch):
     live(str(cfg), mt5=fake, max_minutes=240)
     j = Journal(tmp_path / "practica" / "bitacora.sqlite")
     assert list(j.events()["kind"])[0] == "arranque"
+    arranque = j.events()["detail"].iloc[0]
+    assert "'cuenta':" not in arranque and "123" not in arranque, "la bitacora no guarda el numero de cuenta"
     assert "error" not in set(j.events()["kind"])
     sg = j.signals()
     assert (sg["decision"] == "tomada").sum() >= 1         # vio senales y opero en esas cuatro horas

@@ -22,7 +22,7 @@ import pandas as pd
 from ..data import load_parquet
 from . import news
 from .broker import PaperBroker
-from .engine import Engine, EngineConfig, clock
+from .engine import Engine, EngineConfig, clock  # noqa: F401  (clock tambien lo usa live)
 from .journal import Journal
 from .review import daily_summary, run_postmortems, run_shadows, update_pauses
 
@@ -71,6 +71,46 @@ def load_config(path: str | Path) -> tuple[EngineConfig, dict]:
     if kw.get("brakes", "registrar") not in ("registrar", "frenar"):
         raise ValueError("'frenos' debe ser \"registrar\" o \"frenar\".")
     return EngineConfig(**kw), raw
+
+
+def notifier(raw: dict):
+    """Alertas al celular con ntfy (app gratuita). Se activa poniendo `ntfy_tema = "algo-dificil-de-adivinar"`
+    en la configuracion y suscribiendose a ese tema en la app. Sin tema, no hace nada. Nunca frena al bot."""
+    topic = str(raw.get("ntfy_tema", "")).strip()
+    server = str(raw.get("ntfy_servidor", "https://ntfy.sh")).rstrip("/")
+
+    def send(title: str, text: str) -> bool:
+        print(f"[alerta] {title}: {text}")
+        if not topic:
+            return False
+        import urllib.request
+        try:
+            req = urllib.request.Request(f"{server}/{topic}", data=text.encode("utf-8"),
+                                         headers={"Title": title.encode("ascii", "replace").decode()})
+            urllib.request.urlopen(req, timeout=5).close()
+            return True
+        except Exception as exc:
+            print("no se pudo enviar la alerta:", exc)
+            return False
+    return send
+
+
+def pending_days(out_dir: Path, today: int, lookback: int = 7) -> list[int]:
+    """Dias habiles recientes sin resumen (por ejemplo, porque MetaTrader estuvo desconectado a las 17:00).
+    Solo desde el primer resumen que existe: no inventa dias de antes de que el bot corriera."""
+    from ..sessions import day_to_date
+    folder = Path(out_dir) / "resumenes"
+    done = {p.stem for p in folder.glob("*.md")}
+    if not done:
+        return []
+    first = min(done)
+    out = []
+    for d in range(today - lookback, today):
+        date = day_to_date(d)
+        name = str(date.date())
+        if date.dayofweek < 5 and name >= first and name not in done:
+            out.append(d)
+    return out
 
 
 class DayEnd:
@@ -181,6 +221,10 @@ def check(broker, cfg: EngineConfig, cal_path: Path, raw: dict | None = None) ->
         if len(closes) < 205:
             print("  FALTA: historia diaria. Abre el grafico H1 de ese simbolo y desplazate hacia atras.")
             ok = False
+        tope = info["capital"] * float(raw.get("indices_exposicion_pct", 50.0)) / 100.0
+        if lot_value == lot_value and lot_value > tope:
+            print(f"  AVISO: el lote minimo ({lot_value:,.0f}) supera la exposicion maxima ({tope:,.0f}). "
+                  "Las senales de compra quedaran omitidas.")
     print("Calendario de noticias:", news.update_if_old(cal_path))
     cal = news.Calendar.from_file(cal_path)
     high = [e for e in cal.events if e.impact == "High"]
@@ -209,19 +253,22 @@ def live(config_path: str, check_only: bool = False, mt5=None, max_minutes: int 
             return state["status"] + (" (sin eventos vigentes: el filtro de noticias no esta actuando)"
                                       if state["cal"].stale(broker.now()) else "")
 
-        engine = Engine(broker, journal, cfg, calendar=state["cal"],
-                        on_day_end=DayEnd(broker, journal, cfg, work, raw, calendar_status))
+        notify = notifier(raw)
+        day_end = DayEnd(broker, journal, cfg, work, raw, calendar_status)
+        engine = Engine(broker, journal, cfg, calendar=state["cal"], on_day_end=day_end)
         dips = None
         if raw.get("indices"):
             from .indices import IndexDips
             dips = IndexDips(broker, journal, raw["indices"], raw.get("indices_exposicion_pct", 50.0),
-                             raw.get("indices_stop_pct", 10.0))
+                             raw.get("indices_stop_pct", 10.0), notify=notify)
+        conn = {"caida": None, "intentos": 0, "proximo": 0, "recuperar": True}
         broker.adopt(journal.open_tickets())
         display_on = bool(raw.get("mantener_pantalla_encendida", True))
         if keep_awake(True, display_on):
             print("Windows no va a suspender el equipo mientras el bot este corriendo"
                   + (" (la pantalla queda encendida; puedes bajarle el brillo)." if display_on else "."))
-        journal.event(broker.now(), "arranque", str(broker.account_summary()))
+        resumen = {k: v for k, v in broker.account_summary().items() if k != "cuenta"}   # sin numero de cuenta
+        journal.event(broker.now(), "arranque", str(resumen))
         print(f"Bot de practica en marcha. Bitacora y resumenes en: {work.resolve()}")
         minutes = 0
         while max_minutes is None or minutes < max_minutes:
@@ -238,16 +285,50 @@ def live(config_path: str, check_only: bool = False, mt5=None, max_minutes: int 
             if minutes % 60 == 0:
                 state["status"] = news.update_if_old(cal_path)
                 state["cal"] = engine.calendar = news.Calendar.from_file(cal_path)
+            # latido: archivo con la hora de la ultima vuelta (si deja de cambiar, el bot esta colgado o apagado)
             try:
-                if broker.detect_offset(cfg.pairs[0]) is not None:
-                    engine.step()
-                    if dips is not None:
+                (work / "latido.txt").write_text(f"{datetime.now(timezone.utc).isoformat()} "
+                                                 f"conectado={conn['caida'] is None}\n", encoding="utf-8")
+            except OSError:
+                pass
+            if not broker.alive():                         # MetaTrader no responde (4 dic: 23 h sin datos)
+                if conn["caida"] is None:
+                    conn.update(caida=broker.now(), intentos=0, proximo=minutes)
+                    journal.event(broker.now(), "desconectado", "MetaTrader 5 no responde; se intenta reconectar")
+                    notify("fxbot: MetaTrader desconectado", "El bot no recibe datos. Intentando reconectar.")
+                if minutes >= conn["proximo"]:
+                    conn["intentos"] += 1
+                    broker.reconnect(raw.get("ruta_terminal"))
+                    conn["proximo"] = minutes + min(2 ** conn["intentos"], 15)   # 2, 4, 8, 15, 15... minutos
+            if conn["caida"] is not None and broker.alive():
+                journal.event(broker.now(), "reconectado", f"sin conexion desde {conn['caida']}")
+                notify("fxbot: MetaTrader reconectado", f"Sin conexion desde {conn['caida']} (UTC).")
+                conn.update(caida=None, recuperar=True)
+            if conn["caida"] is None:
+                try:
+                    if broker.detect_offset(cfg.pairs[0]) is not None:
+                        engine.step()
+                        if conn["recuperar"]:              # resumenes de dias que quedaron sin hacer
+                            conn["recuperar"] = False
+                            for d in pending_days(work, clock(broker.now())[1]):
+                                try:
+                                    day_end(d)
+                                    journal.event(broker.now(), "aviso", f"resumen recuperado del dia {d}")
+                                except Exception as exc:
+                                    journal.event(broker.now(), "error", f"resumen pendiente {d}: {exc!r}")
+                except Exception as exc:                   # un fallo de un minuto no tumba el bot
+                    if type(exc).__name__ == "NotDemoError":
+                        raise
+                    journal.event(broker.now(), "error", repr(exc))
+                    print("error:", exc)
+                if dips is not None:                       # aparte: un error del forex no le quita su minuto
+                    try:
                         dips.step(broker.now())
-            except Exception as exc:                       # un fallo de un minuto no tumba el bot
-                if type(exc).__name__ == "NotDemoError":
-                    raise
-                journal.event(broker.now(), "error", repr(exc))
-                print("error:", exc)
+                    except Exception as exc:
+                        if type(exc).__name__ == "NotDemoError":
+                            raise
+                        journal.event(broker.now(), "error", f"compra de caidas: {exc!r}")
+                        print("error en la compra de caidas:", exc)
             if minutes % 30 == 0:
                 print(datetime.now().strftime("%H:%M"), "en marcha;", len(broker.positions()), "operaciones abiertas")
             minutes += 1
