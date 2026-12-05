@@ -92,8 +92,13 @@ class DayEnd:
         run_shadows(self.journal, day, bars)
         now = self.broker.now()
         changes = update_pauses(self.journal, now, self.min_n, self.t_pause) if self.cfg.auto_pause else []
-        equity = self.broker.equity()
-        self.journal.mark_equity(now, equity)
+        try:                                   # sin conexion con MetaTrader el resumen sale igual, sin capital
+            equity = self.broker.equity()
+        except Exception as exc:
+            equity = None
+            self.journal.event(now, "aviso", f"resumen sin capital: {exc!r}")
+        if equity is not None:
+            self.journal.mark_equity(now, equity)
         text = daily_summary(self.journal, day, equity, changes, self.calendar_status(), tz=self.tz)
         from ..sessions import day_to_date
         (self.out / "resumenes" / f"{day_to_date(day).date()}.md").write_text(text, encoding="utf-8")

@@ -220,7 +220,11 @@ class MT5Broker:
         return Quote(bid=float(tick.bid), ask=float(tick.ask))
 
     def equity(self) -> float:
-        return float(self.mt5.account_info().equity)
+        acc = self.mt5.account_info()
+        if acc is None:          # terminal cerrado o desconectado (error del 4 dic 2026)
+            raise ConnectionError("MetaTrader 5 no responde: no hay informacion de la cuenta "
+                                  f"({self.mt5.last_error()})")
+        return float(acc.equity)
 
     # ------------------------------------------------------------------ posiciones
     def _to_position(self, p) -> Position | None:
