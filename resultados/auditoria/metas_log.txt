@@ -1,0 +1,199 @@
+﻿xauusd spread=archivo: 92 ventanas de 20 dias habiles
+  conse momen meta 0.5 stop sin stop: quemadas 100.0%  mediana -49.43  acierto 75.3%  E/op -2.5179
+  conse momen meta 0.5 stop 0.5: quemadas 100.0%  mediana -46.08  acierto 9.3%  E/op -2.5937
+  conse momen meta 0.5 stop 1.5: quemadas 100.0%  mediana -46.93  acierto 29.3%  E/op -2.8649
+  conse momen meta 0.5 stop 5.0: quemadas 100.0%  mediana -45.79  acierto 64.8%  E/op -2.7227
+  conse momen meta 1.0 stop sin stop: quemadas 98.9%  mediana -45.43  acierto 85.0%  E/op -1.3655
+  conse momen meta 1.0 stop 1.0: quemadas 100.0%  mediana -44.33  acierto 18.6%  E/op -2.7104
+  conse momen meta 1.0 stop 3.0: quemadas 100.0%  mediana -44.0  acierto 47.0%  E/op -2.7824
+  conse momen meta 1.0 stop 10.0: quemadas 100.0%  mediana -47.26  acierto 74.0%  E/op -2.246
+  conse momen meta 1.5 stop sin stop: quemadas 97.8%  mediana -45.14  acierto 84.7%  E/op -0.9942
+  conse momen meta 1.5 stop 1.5: quemadas 100.0%  mediana -46.83  acierto 29.3%  E/op -2.6515
+  conse momen meta 1.5 stop 4.5: quemadas 100.0%  mediana -47.26  acierto 58.5%  E/op -2.1226
+  conse momen meta 1.5 stop 15.0: quemadas 100.0%  mediana -45.14  acierto 78.9%  E/op -1.6876
+  conse momen meta 3.0 stop sin stop: quemadas 100.0%  mediana -43.22  acierto 67.1%  E/op -3.0333
+  conse momen meta 3.0 stop 3.0: quemadas 100.0%  mediana -44.22  acierto 36.2%  E/op -2.7275
+  conse momen meta 3.0 stop 9.0: quemadas 100.0%  mediana -45.42  acierto 66.8%  E/op -1.6428
+  conse momen meta 3.0 stop 30.0: quemadas 100.0%  mediana -43.46  acierto 68.6%  E/op -2.8338
+  conse azar meta 0.5 stop sin stop: quemadas 100.0%  mediana -47.5  acierto 76.6%  E/op -2.2061
+  conse azar meta 0.5 stop 0.5: quemadas 100.0%  mediana -42.0  acierto 6.9%  E/op -2.3093
+  conse azar meta 0.5 stop 1.5: quemadas 100.0%  mediana -43.36  acierto 22.8%  E/op -2.8637
+  conse azar meta 0.5 stop 5.0: quemadas 100.0%  mediana -40.8  acierto 56.8%  E/op -2.6188
+  conse azar meta 1.0 stop sin stop: quemadas 100.0%  mediana -43.94  acierto 78.4%  E/op -1.9069
+  conse azar meta 1.0 stop 1.0: quemadas 100.0%  mediana -41.29  acierto 16.6%  E/op -2.3263
+  conse azar meta 1.0 stop 3.0: quemadas 100.0%  mediana -41.58  acierto 40.8%  E/op -2.8282
+  conse azar meta 1.0 stop 10.0: quemadas 100.0%  mediana -49.27  acierto 69.9%  E/op -2.3117
+  conse azar meta 1.5 stop sin stop: quemadas 100.0%  mediana -47.59  acierto 70.4%  E/op -2.6491
+  conse azar meta 1.5 stop 1.5: quemadas 100.0%  mediana -41.83  acierto 20.8%  E/op -2.4232
+  conse azar meta 1.5 stop 4.5: quemadas 100.0%  mediana -41.07  acierto 47.7%  E/op -2.7374
+  conse azar meta 1.5 stop 15.0: quemadas 100.0%  mediana -45.83  acierto 70.0%  E/op -2.4239
+  conse azar meta 3.0 stop sin stop: quemadas 100.0%  mediana -52.45  acierto 71.5%  E/op -2.8758
+  conse azar meta 3.0 stop 3.0: quemadas 100.0%  mediana -42.34  acierto 31.7%  E/op -2.6444
+  conse azar meta 3.0 stop 9.0: quemadas 100.0%  mediana -45.75  acierto 53.6%  E/op -2.971
+  conse azar meta 3.0 stop 30.0: quemadas 100.0%  mediana -47.41  acierto 74.9%  E/op -2.1189
+  optim momen meta 0.5 stop sin stop: quemadas 100.0%  mediana -49.43  acierto 75.3%  E/op -2.5179
+  optim momen meta 0.5 stop 0.5: quemadas 100.0%  mediana -50.7  acierto 71.6%  E/op -1.9495
+  optim momen meta 0.5 stop 1.5: quemadas 100.0%  mediana -49.94  acierto 71.6%  E/op -2.0621
+  optim momen meta 0.5 stop 5.0: quemadas 100.0%  mediana -47.52  acierto 73.1%  E/op -2.3714
+  optim momen meta 1.0 stop sin stop: quemadas 98.9%  mediana -45.43  acierto 85.0%  E/op -1.3655
+  optim momen meta 1.0 stop 1.0: quemadas 97.8%  mediana -51.78  acierto 71.7%  E/op -0.1202
+  optim momen meta 1.0 stop 3.0: quemadas 100.0%  mediana -52.06  acierto 69.9%  E/op -1.6027
+  optim momen meta 1.0 stop 10.0: quemadas 100.0%  mediana -47.32  acierto 76.3%  E/op -1.9934
+  optim momen meta 1.5 stop sin stop: quemadas 97.8%  mediana -45.14  acierto 84.7%  E/op -0.9942
+  optim momen meta 1.5 stop 1.5: quemadas 94.6%  mediana -45.53  acierto 68.6%  E/op 0.3218
+  optim momen meta 1.5 stop 4.5: quemadas 96.7%  mediana -48.3  acierto 78.4%  E/op -0.0631
+  optim momen meta 1.5 stop 15.0: quemadas 98.9%  mediana -45.46  acierto 82.9%  E/op -1.1277
+  optim momen meta 3.0 stop sin stop: quemadas 100.0%  mediana -43.22  acierto 67.1%  E/op -3.0333
+  optim momen meta 3.0 stop 3.0: quemadas 97.8%  mediana -47.76  acierto 59.0%  E/op 0.067
+  optim momen meta 3.0 stop 9.0: quemadas 97.8%  mediana -47.46  acierto 72.9%  E/op -0.6556
+  optim momen meta 3.0 stop 30.0: quemadas 100.0%  mediana -43.46  acierto 68.6%  E/op -2.8338
+  optim azar meta 0.5 stop sin stop: quemadas 100.0%  mediana -47.5  acierto 76.6%  E/op -2.2061
+  optim azar meta 0.5 stop 0.5: quemadas 97.8%  mediana -42.72  acierto 68.1%  E/op -0.2733
+  optim azar meta 0.5 stop 1.5: quemadas 100.0%  mediana -43.99  acierto 65.9%  E/op -1.7148
+  optim azar meta 0.5 stop 5.0: quemadas 100.0%  mediana -40.53  acierto 67.3%  E/op -2.1639
+  optim azar meta 1.0 stop sin stop: quemadas 100.0%  mediana -43.94  acierto 78.4%  E/op -1.9069
+  optim azar meta 1.0 stop 1.0: quemadas 95.7%  mediana -47.45  acierto 70.5%  E/op 0.1195
+  optim azar meta 1.0 stop 3.0: quemadas 100.0%  mediana -39.39  acierto 65.1%  E/op -1.562
+  optim azar meta 1.0 stop 10.0: quemadas 100.0%  mediana -50.03  acierto 71.5%  E/op -2.1673
+  optim azar meta 1.5 stop sin stop: quemadas 100.0%  mediana -47.59  acierto 70.4%  E/op -2.6491
+  optim azar meta 1.5 stop 1.5: quemadas 93.5%  mediana -43.51  acierto 71.4%  E/op 0.4833
+  optim azar meta 1.5 stop 4.5: quemadas 97.8%  mediana -43.24  acierto 74.1%  E/op -0.2814
+  optim azar meta 1.5 stop 15.0: quemadas 100.0%  mediana -45.83  acierto 70.4%  E/op -2.4136
+  optim azar meta 3.0 stop sin stop: quemadas 100.0%  mediana -52.45  acierto 71.5%  E/op -2.8758
+  optim azar meta 3.0 stop 3.0: quemadas 98.9%  mediana -44.13  acierto 54.0%  E/op -0.3633
+  optim azar meta 3.0 stop 9.0: quemadas 100.0%  mediana -45.71  acierto 56.8%  E/op -2.7499
+  optim azar meta 3.0 stop 30.0: quemadas 97.8%  mediana -47.21  acierto 79.7%  E/op -1.2966
+xauusd spread=0.3: 92 ventanas de 20 dias habiles
+  conse momen meta 0.5 stop sin stop: quemadas 100.0%  mediana -44.63  acierto 72.1%  E/op -2.7008
+  conse momen meta 0.5 stop 0.5: quemadas 100.0%  mediana -44.34  acierto 0.0%  E/op -3.1053
+  conse momen meta 0.5 stop 1.5: quemadas 100.0%  mediana -44.75  acierto 20.2%  E/op -3.2825
+  conse momen meta 0.5 stop 5.0: quemadas 100.0%  mediana -45.75  acierto 61.3%  E/op -2.9899
+  conse momen meta 1.0 stop sin stop: quemadas 100.0%  mediana -44.3  acierto 76.2%  E/op -2.3754
+  conse momen meta 1.0 stop 1.0: quemadas 100.0%  mediana -47.07  acierto 12.0%  E/op -3.0772
+  conse momen meta 1.0 stop 3.0: quemadas 100.0%  mediana -45.14  acierto 42.3%  E/op -3.1154
+  conse momen meta 1.0 stop 10.0: quemadas 100.0%  mediana -48.6  acierto 70.2%  E/op -2.5278
+  conse momen meta 1.5 stop sin stop: quemadas 100.0%  mediana -41.99  acierto 72.8%  E/op -2.6151
+  conse momen meta 1.5 stop 1.5: quemadas 100.0%  mediana -46.9  acierto 18.9%  E/op -3.0438
+  conse momen meta 1.5 stop 4.5: quemadas 100.0%  mediana -45.71  acierto 48.6%  E/op -3.1627
+  conse momen meta 1.5 stop 15.0: quemadas 100.0%  mediana -42.9  acierto 70.6%  E/op -2.4571
+  conse momen meta 3.0 stop sin stop: quemadas 100.0%  mediana -43.88  acierto 63.3%  E/op -3.4981
+  conse momen meta 3.0 stop 3.0: quemadas 100.0%  mediana -43.74  acierto 32.8%  E/op -3.0623
+  conse momen meta 3.0 stop 9.0: quemadas 100.0%  mediana -43.44  acierto 58.3%  E/op -2.7893
+  conse momen meta 3.0 stop 30.0: quemadas 100.0%  mediana -43.88  acierto 65.0%  E/op -3.1728
+  conse azar meta 0.5 stop sin stop: quemadas 100.0%  mediana -49.3  acierto 70.8%  E/op -2.7963
+  conse azar meta 0.5 stop 0.5: quemadas 100.0%  mediana -41.37  acierto 0.0%  E/op -2.4161
+  conse azar meta 0.5 stop 1.5: quemadas 100.0%  mediana -40.13  acierto 15.4%  E/op -3.0208
+  conse azar meta 0.5 stop 5.0: quemadas 100.0%  mediana -42.26  acierto 50.9%  E/op -3.2011
+  conse azar meta 1.0 stop sin stop: quemadas 100.0%  mediana -42.84  acierto 69.5%  E/op -3.2095
+  conse azar meta 1.0 stop 1.0: quemadas 100.0%  mediana -42.15  acierto 7.9%  E/op -2.7722
+  conse azar meta 1.0 stop 3.0: quemadas 100.0%  mediana -41.52  acierto 33.1%  E/op -3.2948
+  conse azar meta 1.0 stop 10.0: quemadas 100.0%  mediana -42.45  acierto 63.2%  E/op -2.9844
+  conse azar meta 1.5 stop sin stop: quemadas 100.0%  mediana -43.54  acierto 63.5%  E/op -3.5723
+  conse azar meta 1.5 stop 1.5: quemadas 100.0%  mediana -42.51  acierto 13.4%  E/op -3.0096
+  conse azar meta 1.5 stop 4.5: quemadas 100.0%  mediana -40.51  acierto 42.8%  E/op -3.2328
+  conse azar meta 1.5 stop 15.0: quemadas 100.0%  mediana -45.09  acierto 65.8%  E/op -3.1152
+  conse azar meta 3.0 stop sin stop: quemadas 100.0%  mediana -45.38  acierto 63.4%  E/op -3.4289
+  conse azar meta 3.0 stop 3.0: quemadas 100.0%  mediana -41.32  acierto 26.3%  E/op -3.1318
+  conse azar meta 3.0 stop 9.0: quemadas 100.0%  mediana -45.44  acierto 49.0%  E/op -3.6698
+  conse azar meta 3.0 stop 30.0: quemadas 100.0%  mediana -43.23  acierto 57.4%  E/op -3.8285
+  optim momen meta 0.5 stop sin stop: quemadas 100.0%  mediana -44.63  acierto 72.1%  E/op -2.7008
+  optim momen meta 0.5 stop 0.5: quemadas 100.0%  mediana -50.12  acierto 67.1%  E/op -2.1089
+  optim momen meta 0.5 stop 1.5: quemadas 100.0%  mediana -47.92  acierto 65.4%  E/op -2.3259
+  optim momen meta 0.5 stop 5.0: quemadas 100.0%  mediana -48.71  acierto 69.3%  E/op -2.6715
+  optim momen meta 1.0 stop sin stop: quemadas 100.0%  mediana -44.3  acierto 76.2%  E/op -2.3754
+  optim momen meta 1.0 stop 1.0: quemadas 100.0%  mediana -49.32  acierto 61.2%  E/op -2.0369
+  optim momen meta 1.0 stop 3.0: quemadas 100.0%  mediana -51.84  acierto 61.3%  E/op -2.7079
+  optim momen meta 1.0 stop 10.0: quemadas 100.0%  mediana -47.15  acierto 71.2%  E/op -2.4876
+  optim momen meta 1.5 stop sin stop: quemadas 100.0%  mediana -41.99  acierto 72.8%  E/op -2.6151
+  optim momen meta 1.5 stop 1.5: quemadas 98.9%  mediana -46.11  acierto 57.9%  E/op -0.5762
+  optim momen meta 1.5 stop 4.5: quemadas 100.0%  mediana -46.53  acierto 61.9%  E/op -2.3927
+  optim momen meta 1.5 stop 15.0: quemadas 100.0%  mediana -43.59  acierto 73.0%  E/op -2.2749
+  optim momen meta 3.0 stop sin stop: quemadas 100.0%  mediana -43.88  acierto 63.3%  E/op -3.4981
+  optim momen meta 3.0 stop 3.0: quemadas 98.9%  mediana -47.53  acierto 54.2%  E/op -0.486
+  optim momen meta 3.0 stop 9.0: quemadas 100.0%  mediana -46.64  acierto 63.2%  E/op -2.1908
+  optim momen meta 3.0 stop 30.0: quemadas 100.0%  mediana -43.88  acierto 65.0%  E/op -3.1728
+  optim azar meta 0.5 stop sin stop: quemadas 100.0%  mediana -49.3  acierto 70.8%  E/op -2.7963
+  optim azar meta 0.5 stop 0.5: quemadas 100.0%  mediana -46.89  acierto 61.9%  E/op -1.5656
+  optim azar meta 0.5 stop 1.5: quemadas 100.0%  mediana -45.98  acierto 60.0%  E/op -1.825
+  optim azar meta 0.5 stop 5.0: quemadas 100.0%  mediana -42.74  acierto 63.0%  E/op -2.5877
+  optim azar meta 1.0 stop sin stop: quemadas 100.0%  mediana -42.84  acierto 69.5%  E/op -3.2095
+  optim azar meta 1.0 stop 1.0: quemadas 100.0%  mediana -44.68  acierto 50.5%  E/op -1.7617
+  optim azar meta 1.0 stop 3.0: quemadas 100.0%  mediana -41.76  acierto 51.4%  E/op -2.4131
+  optim azar meta 1.0 stop 10.0: quemadas 100.0%  mediana -42.45  acierto 65.0%  E/op -2.7944
+  optim azar meta 1.5 stop sin stop: quemadas 100.0%  mediana -43.54  acierto 63.5%  E/op -3.5723
+  optim azar meta 1.5 stop 1.5: quemadas 98.9%  mediana -41.4  acierto 56.7%  E/op -0.4762
+  optim azar meta 1.5 stop 4.5: quemadas 100.0%  mediana -42.04  acierto 49.9%  E/op -2.7249
+  optim azar meta 1.5 stop 15.0: quemadas 100.0%  mediana -44.68  acierto 66.1%  E/op -3.0754
+  optim azar meta 3.0 stop sin stop: quemadas 100.0%  mediana -45.38  acierto 63.4%  E/op -3.4289
+  optim azar meta 3.0 stop 3.0: quemadas 100.0%  mediana -44.38  acierto 35.5%  E/op -2.6373
+  optim azar meta 3.0 stop 9.0: quemadas 100.0%  mediana -44.62  acierto 50.6%  E/op -3.5035
+  optim azar meta 3.0 stop 30.0: quemadas 100.0%  mediana -43.23  acierto 57.4%  E/op -3.8285
+guardado C:\Users\d.molano\Documents\FXbot041\fxbot\auditoria_tmp\metas_chicas_xauusd.csv
+eurusd spread=archivo: 77 ventanas de 20 dias habiles
+  conse momen meta 0.5 stop sin stop: quemadas 94.8%  mediana -49.66  acierto 94.6%  E/op -0.1959
+  conse momen meta 0.5 stop 0.5: quemadas 100.0%  mediana -49.6  acierto 41.5%  E/op -0.1046
+  conse momen meta 0.5 stop 1.5: quemadas 100.0%  mediana -49.32  acierto 69.1%  E/op -0.1151
+  conse momen meta 0.5 stop 5.0: quemadas 100.0%  mediana -49.4  acierto 87.3%  E/op -0.1557
+  conse momen meta 1.0 stop sin stop: quemadas 90.9%  mediana -49.44  acierto 92.2%  E/op -0.1642
+  conse momen meta 1.0 stop 1.0: quemadas 100.0%  mediana -49.0  acierto 44.0%  E/op -0.1332
+  conse momen meta 1.0 stop 3.0: quemadas 98.7%  mediana -48.92  acierto 70.0%  E/op -0.186
+  conse momen meta 1.0 stop 10.0: quemadas 97.4%  mediana -49.22  acierto 87.4%  E/op -0.2298
+  conse momen meta 1.5 stop sin stop: quemadas 90.9%  mediana -49.34  acierto 86.8%  E/op -0.4669
+  conse momen meta 1.5 stop 1.5: quemadas 100.0%  mediana -49.3  acierto 46.1%  E/op -0.1303
+  conse momen meta 1.5 stop 4.5: quemadas 96.1%  mediana -48.9  acierto 72.4%  E/op -0.1156
+  conse momen meta 1.5 stop 15.0: quemadas 96.1%  mediana -49.2  acierto 84.2%  E/op -0.4587
+  conse momen meta 3.0 stop sin stop: quemadas 83.1%  mediana -49.04  acierto 84.6%  E/op -0.3041
+  conse momen meta 3.0 stop 3.0: quemadas 98.7%  mediana -49.8  acierto 44.5%  E/op -0.3149
+  conse momen meta 3.0 stop 9.0: quemadas 97.4%  mediana -49.04  acierto 69.9%  E/op -0.3756
+  conse momen meta 3.0 stop 30.0: quemadas 85.7%  mediana -49.16  acierto 83.5%  E/op -0.239
+  conse azar meta 0.5 stop sin stop: quemadas 92.2%  mediana -49.32  acierto 95.3%  E/op -0.0687
+  conse azar meta 0.5 stop 0.5: quemadas 100.0%  mediana -48.96  acierto 42.4%  E/op -0.0939
+  conse azar meta 0.5 stop 1.5: quemadas 100.0%  mediana -48.82  acierto 69.5%  E/op -0.1099
+  conse azar meta 0.5 stop 5.0: quemadas 98.7%  mediana -49.9  acierto 88.6%  E/op -0.098
+  conse azar meta 1.0 stop sin stop: quemadas 92.2%  mediana -48.9  acierto 90.5%  E/op -0.2348
+  conse azar meta 1.0 stop 1.0: quemadas 100.0%  mediana -49.04  acierto 45.2%  E/op -0.1058
+  conse azar meta 1.0 stop 3.0: quemadas 97.4%  mediana -49.18  acierto 72.0%  E/op -0.11
+  conse azar meta 1.0 stop 10.0: quemadas 94.8%  mediana -49.58  acierto 87.6%  E/op -0.1887
+  conse azar meta 1.5 stop sin stop: quemadas 89.6%  mediana -48.78  acierto 89.8%  E/op -0.1282
+  conse azar meta 1.5 stop 1.5: quemadas 100.0%  mediana -49.54  acierto 46.5%  E/op -0.1192
+  conse azar meta 1.5 stop 4.5: quemadas 94.8%  mediana -49.06  acierto 73.0%  E/op -0.1008
+  conse azar meta 1.5 stop 15.0: quemadas 89.6%  mediana -49.28  acierto 87.6%  E/op -0.133
+  conse azar meta 3.0 stop sin stop: quemadas 89.6%  mediana -49.48  acierto 83.3%  E/op -0.28
+  conse azar meta 3.0 stop 3.0: quemadas 90.9%  mediana -49.0  acierto 48.3%  E/op -0.1143
+  conse azar meta 3.0 stop 9.0: quemadas 89.6%  mediana -49.36  acierto 70.8%  E/op -0.3054
+  conse azar meta 3.0 stop 30.0: quemadas 87.0%  mediana -48.62  acierto 82.2%  E/op -0.229
+guardado C:\Users\d.molano\Documents\FXbot041\fxbot\auditoria_tmp\metas_chicas_eurusd.csv
+usa500idxusd spread=archivo: 77 ventanas de 20 dias habiles
+  conse momen meta 0.5 stop sin stop: quemadas 81.8%  mediana -49.64  acierto 94.8%  E/op -0.1126
+  conse momen meta 0.5 stop 0.5: quemadas 100.0%  mediana -49.47  acierto 45.2%  E/op -0.0492
+  conse momen meta 0.5 stop 1.5: quemadas 98.7%  mediana -49.72  acierto 71.3%  E/op -0.0701
+  conse momen meta 0.5 stop 5.0: quemadas 92.2%  mediana -49.51  acierto 88.1%  E/op -0.1079
+  conse momen meta 1.0 stop sin stop: quemadas 71.4%  mediana -49.14  acierto 91.3%  E/op -0.1286
+  conse momen meta 1.0 stop 1.0: quemadas 94.8%  mediana -49.32  acierto 46.2%  E/op -0.0742
+  conse momen meta 1.0 stop 3.0: quemadas 85.7%  mediana -49.38  acierto 72.3%  E/op -0.08
+  conse momen meta 1.0 stop 10.0: quemadas 83.1%  mediana -49.68  acierto 88.3%  E/op -0.0681
+  conse momen meta 1.5 stop sin stop: quemadas 62.3%  mediana -48.92  acierto 89.7%  E/op 0.0307
+  conse momen meta 1.5 stop 1.5: quemadas 93.5%  mediana -49.51  acierto 46.8%  E/op -0.0981
+  conse momen meta 1.5 stop 4.5: quemadas 83.1%  mediana -49.4  acierto 73.0%  E/op -0.0369
+  conse momen meta 1.5 stop 15.0: quemadas 67.5%  mediana -49.13  acierto 86.5%  E/op -0.0622
+  conse momen meta 3.0 stop sin stop: quemadas 58.4%  mediana -48.78  acierto 81.5%  E/op 0.0092
+  conse momen meta 3.0 stop 3.0: quemadas 80.5%  mediana -49.32  acierto 47.7%  E/op -0.0946
+  conse momen meta 3.0 stop 9.0: quemadas 68.8%  mediana -49.13  acierto 70.7%  E/op -0.0798
+  conse momen meta 3.0 stop 30.0: quemadas 57.1%  mediana -48.76  acierto 80.9%  E/op 0.0374
+  conse azar meta 0.5 stop sin stop: quemadas 81.8%  mediana -49.39  acierto 95.1%  E/op -0.0911
+  conse azar meta 0.5 stop 0.5: quemadas 100.0%  mediana -49.22  acierto 44.1%  E/op -0.0598
+  conse azar meta 0.5 stop 1.5: quemadas 98.7%  mediana -49.35  acierto 71.1%  E/op -0.0737
+  conse azar meta 0.5 stop 5.0: quemadas 88.3%  mediana -49.28  acierto 88.5%  E/op -0.0881
+  conse azar meta 1.0 stop sin stop: quemadas 80.5%  mediana -49.27  acierto 91.2%  E/op -0.108
+  conse azar meta 1.0 stop 1.0: quemadas 90.9%  mediana -49.27  acierto 47.3%  E/op -0.0574
+  conse azar meta 1.0 stop 3.0: quemadas 77.9%  mediana -49.16  acierto 72.3%  E/op -0.0875
+  conse azar meta 1.0 stop 10.0: quemadas 75.3%  mediana -49.24  acierto 87.6%  E/op -0.1477
+  conse azar meta 1.5 stop sin stop: quemadas 77.9%  mediana -49.17  acierto 87.8%  E/op -0.1393
+  conse azar meta 1.5 stop 1.5: quemadas 87.0%  mediana -49.29  acierto 47.7%  E/op -0.0755
+  conse azar meta 1.5 stop 4.5: quemadas 70.1%  mediana -48.97  acierto 72.7%  E/op -0.0964
+  conse azar meta 1.5 stop 15.0: quemadas 75.3%  mediana -49.4  acierto 86.2%  E/op -0.1611
+  conse azar meta 3.0 stop sin stop: quemadas 70.1%  mediana -49.17  acierto 80.1%  E/op 0.0823
+  conse azar meta 3.0 stop 3.0: quemadas 63.6%  mediana -49.0  acierto 48.7%  E/op -0.085
+  conse azar meta 3.0 stop 9.0: quemadas 55.8%  mediana -48.92  acierto 72.5%  E/op -0.0452
+  conse azar meta 3.0 stop 30.0: quemadas 74.0%  mediana -49.12  acierto 78.8%  E/op -0.2436
+guardado C:\Users\d.molano\Documents\FXbot041\fxbot\auditoria_tmp\metas_chicas_usa500idxusd.csv
